@@ -251,28 +251,41 @@ buildings.forEach(b=>{
 box(habitCity,3.2,.12,3.2,
  mat(0xe8d9bd),b.x,-.11,b.z);
 
+
+// ===== WALLS: PET CENTER OPEN STYLE =====
+const isPetCenter=b.label==='PET CENTER';
+const wallHeight=isPetCenter?.85:3.1;
+const wallY=wallHeight/2;
+const wallMaterial=mat(
+ isPetCenter?0x777fe8:b.color
+);
+
 // Left wall
-box(habitCity,.14,3.1,3.4,
- mat(b.color),b.x-1.63,1.55,b.z);
+box(habitCity,.14,wallHeight,3.4,
+ wallMaterial,b.x-1.63,wallY,b.z);
 
 // Right wall
-box(habitCity,.14,3.1,3.4,
- mat(b.color),b.x+1.63,1.55,b.z);
+box(habitCity,.14,wallHeight,3.4,
+ wallMaterial,b.x+1.63,wallY,b.z);
 
 // Back wall
-box(habitCity,3.4,3.1,.14,
- mat(b.color),b.x,1.55,b.z-1.63);
+box(habitCity,3.4,wallHeight,.14,
+ wallMaterial,b.x,wallY,b.z-1.63);
 
-// ===== EXTRA WIDE FRONT ENTRANCE =====
-box(habitCity,.45,3.1,.14,
- mat(b.color),b.x-1.475,1.55,b.z+1.63);
+// Front left low wall
+box(habitCity,.45,wallHeight,.14,
+ wallMaterial,b.x-1.475,wallY,b.z+1.63);
 
-box(habitCity,.45,3.1,.14,
- mat(b.color),b.x+1.475,1.55,b.z+1.63);
+// Front right low wall
+box(habitCity,.45,wallHeight,.14,
+ wallMaterial,b.x+1.475,wallY,b.z+1.63);
 
-// Wall above entrance
-box(habitCity,3.4,.4,.14,
- mat(b.color),b.x,2.9,b.z+1.63);
+// Keep the original entrance header for other buildings
+if(!isPetCenter){
+ box(habitCity,3.4,.4,.14,
+  wallMaterial,b.x,2.9,b.z+1.63);
+}
+
 
 // Roof
 const roof=new THREE.Mesh(
