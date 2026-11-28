@@ -263,13 +263,12 @@ box(habitCity,.14,3.1,3.4,
 box(habitCity,3.4,3.1,.14,
  mat(b.color),b.x,1.55,b.z-1.63);
 
-// Front left wall
-box(habitCity,1.0,3.1,.14,
- mat(b.color),b.x-1.2,1.55,b.z+1.63);
+// Wider front entrance
+box(habitCity,.7,3.1,.14,
+ mat(b.color),b.x-1.35,1.55,b.z+1.63);
 
-// Front right wall
-box(habitCity,1.0,3.1,.14,
- mat(b.color),b.x+1.2,1.55,b.z+1.63);
+box(habitCity,.7,3.1,.14,
+ mat(b.color),b.x+1.35,1.55,b.z+1.63);
 
 // Wall above entrance
 box(habitCity,3.4,.4,.14,
@@ -291,14 +290,14 @@ doorGroup.position.set(b.x,0,b.z+1.78);
 habitCity.add(doorGroup);
 
 const leftHinge=new THREE.Group();
-leftHinge.position.set(-.7,0,0);
+leftHinge.position.set(-1,0,0);
 doorGroup.add(leftHinge);
 
 box(
  leftHinge,
- .7,2.65,.12,
+ 1,2.65,.12,
  mat(0x70452e),
- .35,1.325,0
+ .5,1.325,0
 );
 
 const rightHinge=new THREE.Group();
@@ -307,9 +306,9 @@ doorGroup.add(rightHinge);
 
 box(
  rightHinge,
- .7,2.65,.12,
+ 1,2.65,.12,
  mat(0x70452e),
- -.35,1.325,0
+ -.5,1.325,0
 );
 
 buildingDoors.push({
@@ -1601,7 +1600,7 @@ function canMoveRoom(previous,next){
     (previous.z<=frontZ && next.z>frontZ);
 
    const nearDoor=
-    Math.abs((previous.x+next.x)/2-cx)<.72;
+    Math.abs((previous.x+next.x)/2-cx)<.95;
 
    if(!crossingFront || !nearDoor){
     return false;
@@ -1768,10 +1767,10 @@ buildingRoofs.forEach((roof,index)=>{
   p.position.x,p.position.y+1.45,p.position.z
  );
  const insideRoom=insideBuildingIndex!==-1;
-const dist=insideRoom?2.4:8.2;
+const dist=insideRoom?4.8:8.2;
  const h=Math.cos(pitch)*dist;
  const v=insideRoom
- ? Math.sin(pitch)*dist+1.5
+ ? Math.sin(pitch)*dist+1.8
  : Math.sin(pitch)*dist+2.2;
 
  camera.position.set(
