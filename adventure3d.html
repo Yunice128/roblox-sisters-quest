@@ -1522,7 +1522,7 @@ function canMoveRoom(previous,next){
   const cx=habitCity.position.x+b.x;
   const cz=habitCity.position.z+b.z;
 
-  const half=1.25;
+  const half=1.7;
 
   const wasInside=
    Math.abs(previous.x-cx)<half &&
@@ -1540,7 +1540,7 @@ function canMoveRoom(previous,next){
     (previous.z<=frontZ && next.z>frontZ);
 
    const nearDoor=
-    Math.abs((previous.x+next.x)/2-cx)<.48;
+    Math.abs((previous.x+next.x)/2-cx)<.72;
 
    if(!crossingFront || !nearDoor){
     return false;
