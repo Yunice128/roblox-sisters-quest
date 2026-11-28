@@ -415,6 +415,23 @@ habitCity.add(roomCrystal);
 
 // ===== PET CENTER ROOM =====
 
+// ===== BLUE PURPLE PET CENTER FLOOR =====
+box(
+ habitCity,
+ 3.0,.06,3.0,
+ mat(0x777fe8),
+ 6,-.015,-2
+);
+
+// Magical floor decoration
+const petFloorRing=new THREE.Mesh(
+ new THREE.TorusGeometry(.72,.035,8,32),
+ mat(0xb9a2ff)
+);
+petFloorRing.rotation.x=-Math.PI/2;
+petFloorRing.position.set(6,.035,-2);
+habitCity.add(petFloorRing);
+
 // Sister's pet beds
 box(habitCity,.95,.22,.85,
  mat(0xc99af5),5.3,.12,-2.65);
