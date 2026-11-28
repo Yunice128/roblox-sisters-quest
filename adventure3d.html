@@ -244,99 +244,70 @@ const buildings=[
 const buildingDoors=[];
 buildings.forEach(b=>{
  // Building body
- // ===== BUILDING INTERIOR WALLS =====
+ // ===== LARGER BUILDING INTERIOR =====
 
 // Interior floor
-box(
- habitCity,
- 2.36,.12,2.36,
- mat(0xe8d9bd),
- b.x,-.11,b.z
-);
+box(habitCity,3.2,.12,3.2,
+ mat(0xe8d9bd),b.x,-.11,b.z);
 
 // Left wall
-box(
- habitCity,
- .14,3,2.5,
- mat(b.color),
- b.x-1.18,1.6,b.z
-);
+box(habitCity,.14,3.1,3.4,
+ mat(b.color),b.x-1.63,1.55,b.z);
 
 // Right wall
-box(
- habitCity,
- .14,3,2.5,
- mat(b.color),
- b.x+1.18,1.6,b.z
-);
+box(habitCity,.14,3.1,3.4,
+ mat(b.color),b.x+1.63,1.55,b.z);
 
 // Back wall
-box(
- habitCity,
- 2.5,3,.14,
- mat(b.color),
- b.x,1.6,b.z-1.18
-);
+box(habitCity,3.4,3.1,.14,
+ mat(b.color),b.x,1.55,b.z-1.63);
 
 // Front left wall
-box(
- habitCity,
- .84,3,.14,
- mat(b.color),
- b.x-.83,1.6,b.z+1.18
-);
+box(habitCity,1.0,3.1,.14,
+ mat(b.color),b.x-1.2,1.55,b.z+1.63);
 
 // Front right wall
-box(
- habitCity,
- .84,3,.14,
- mat(b.color),
- b.x+.83,1.6,b.z+1.18
-);
+box(habitCity,1.0,3.1,.14,
+ mat(b.color),b.x+1.2,1.55,b.z+1.63);
 
 // Wall above entrance
-box(
- habitCity,
- 2.5,1.5,.14,
- mat(b.color),
- b.x,2.35,b.z+1.18
+box(habitCity,3.4,.4,.14,
+ mat(b.color),b.x,2.9,b.z+1.63);
+
+// Roof
+const roof=new THREE.Mesh(
+ new THREE.ConeGeometry(2.4,1.5,4),
+ mat(0x7546a8)
 );
+roof.position.set(b.x,3.85,b.z);
+roof.rotation.y=Math.PI/4;
+habitCity.add(roof);
 
- // Roof
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(1.9,1.5,4),
-  mat(0x7546a8)
- );
- roof.position.set(b.x,3.85,b.z);
- roof.rotation.y=Math.PI/4;
- habitCity.add(roof);
-
- // Original door
- // Automatic double doors
+// ===== WIDE DOUBLE DOORS =====
 const doorGroup=new THREE.Group();
-doorGroup.position.set(b.x,0,b.z+1.37);
+doorGroup.position.set(b.x,0,b.z+1.78);
 habitCity.add(doorGroup);
 
 const leftHinge=new THREE.Group();
-leftHinge.position.set(-.325,0,0);
+leftHinge.position.set(-.7,0,0);
 doorGroup.add(leftHinge);
 
 box(
  leftHinge,
- .325,1.35,.12,
+ .7,2.65,.12,
  mat(0x70452e),
- .1625,.85,0
+ .35,1.325,0
 );
 
 const rightHinge=new THREE.Group();
-rightHinge.position.set(.325,0,0);
+rightHinge.position.set(.7,0,0);
 doorGroup.add(rightHinge);
 
 box(
  rightHinge,
- .325,1.35,.12,
+ .7,2.65,.12,
  mat(0x70452e),
- -.1625,.85,0
+ -.35,1.325,0
 );
 
 buildingDoors.push({
@@ -345,17 +316,24 @@ buildingDoors.push({
  right:rightHinge
 });
 
- // Golden entrance frame
- const gold=mat(0xffd45c);
+// Golden entrance frame
+const gold=mat(0xffd45c);
 
- box(habitCity,.13,1.55,.16,gold,b.x-.48,.85,b.z+1.43);
- box(habitCity,.13,1.55,.16,gold,b.x+.48,.85,b.z+1.43);
- box(habitCity,1.1,.15,.18,gold,b.x,1.65,b.z+1.43);
+box(habitCity,.13,2.9,.16,
+ gold,b.x-.75,1.45,b.z+1.78);
 
- // Entrance steps
- box(habitCity,1.35,.16,.55,mat(0xc9b9a5),b.x,.12,b.z+1.85);
- box(habitCity,1.55,.12,.55,mat(0xe2d4bd),b.x,.06,b.z+2.25);
+box(habitCity,.13,2.9,.16,
+ gold,b.x+.75,1.45,b.z+1.78);
 
+box(habitCity,1.65,.15,.18,
+ gold,b.x,2.95,b.z+1.78);
+
+// Entrance steps
+box(habitCity,1.9,.16,.55,
+ mat(0xc9b9a5),b.x,.12,b.z+2.15);
+
+box(habitCity,2.1,.12,.55,
+ mat(0xe2d4bd),b.x,.06,b.z+2.55);
  // Original signboard
  const canvas=document.createElement('canvas');
  canvas.width=768;
