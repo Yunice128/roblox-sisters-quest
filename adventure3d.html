@@ -439,6 +439,44 @@ box(habitCity,.95,.22,.85,
 box(habitCity,.95,.22,.85,
  mat(0x6bbcf5),6.7,.12,-2.65);
 
+// ===== PET BED NAME SIGNS =====
+function makePetBedSign(label,color,x){
+ const canvas=document.createElement('canvas');
+ canvas.width=512;
+ canvas.height=160;
+
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.roundRect(8,8,496,144,28);
+ ctx.fill();
+
+ ctx.strokeStyle='#ffffff';
+ ctx.lineWidth=8;
+ ctx.stroke();
+
+ ctx.fillStyle='#ffffff';
+ ctx.font='bold 48px Arial';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText(label,256,80);
+
+ const sign=new THREE.Mesh(
+  new THREE.PlaneGeometry(.95,.34),
+  new THREE.MeshBasicMaterial({
+   map:new THREE.CanvasTexture(canvas),
+   transparent:true,
+   side:THREE.DoubleSide
+  })
+ );
+
+ sign.position.set(x,1.05,-3.42);
+ habitCity.add(sign);
+}
+
+makePetBedSign('紫色兔兔','#a45cdb',5.3);
+makePetBedSign('蓝色狐狸','#398bdc',6.7);
+
 // Pet food bowls
 const bowl1=new THREE.Mesh(
  new THREE.CylinderGeometry(.22,.3,.12,12),
