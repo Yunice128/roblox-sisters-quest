@@ -1543,7 +1543,7 @@ buildingDoors.forEach(door=>{
   const dx=Math.abs(character.position.x-doorPosition.x);
   const dz=character.position.z-doorPosition.z;
 
-  return dx<2.8 && dz>0 && dz<3.8;
+  return dx<2.8 && dz>-3.8 && dz<3.8;
  };
 
  const shouldOpen=
