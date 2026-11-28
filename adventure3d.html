@@ -242,6 +242,7 @@ const buildings=[
  {x:6,z:-2,color:0xc49be8,label:'PET CENTER'}
 ];
 const buildingDoors=[];
+const buildingRoofs=[];
 buildings.forEach(b=>{
  // Building body
  // ===== LARGER BUILDING INTERIOR =====
@@ -282,6 +283,7 @@ const roof=new THREE.Mesh(
 roof.position.set(b.x,3.85,b.z);
 roof.rotation.y=Math.PI/4;
 habitCity.add(roof);
+ buildingRoofs.push(roof);
 
 // ===== WIDE DOUBLE DOORS =====
 const doorGroup=new THREE.Group();
@@ -1746,14 +1748,31 @@ follower.group.rotation.y=p.rotation.y;
    markerBeam.material.opacity=.28+Math.sin(t*5)*.12;
   }
  }
+// ===== INDOOR CAMERA MODE =====
+const insideBuildingIndex=buildings.findIndex(b=>{
+ const centerX=habitCity.position.x+b.x;
+ const centerZ=habitCity.position.z+b.z;
 
+ return (
+  Math.abs(p.position.x-centerX)<1.35 &&
+  Math.abs(p.position.z-centerZ)<1.35
+ );
+});
+
+// Hide only the roof of the building being entered
+buildingRoofs.forEach((roof,index)=>{
+ roof.visible=index!==insideBuildingIndex;
+});
  // Camera
  const target=new THREE.Vector3(
   p.position.x,p.position.y+1.45,p.position.z
  );
- const dist=8.2;
+ const insideRoom=insideBuildingIndex!==-1;
+const dist=insideRoom?2.4:8.2;
  const h=Math.cos(pitch)*dist;
- const v=Math.sin(pitch)*dist+2.2;
+ const v=insideRoom
+ ? Math.sin(pitch)*dist+1.5
+ : Math.sin(pitch)*dist+2.2;
 
  camera.position.set(
   target.x+Math.sin(angle)*h,
