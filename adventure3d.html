@@ -735,7 +735,72 @@ if(!data.familyTaskProgress||data.familyTaskProgress.date!==todayTaskDate){
 }
 if(!Array.isArray(data.familyTaskProgress.姐姐))data.familyTaskProgress.姐姐=[];
 if(!Array.isArray(data.familyTaskProgress.妹妹))data.familyTaskProgress.妹妹=[];
-if(!data.taskXP)data.taskXP={姐姐:0,妹妹:0};
+// Independent exploration unlocks
+if(!data.explorationUnlocked){
+ data.explorationUnlocked={
+  姐姐:false,
+  妹妹:false
+ };
+}
+
+if(typeof data.explorationUnlocked.姐姐!=='boolean'){
+ data.explorationUnlocked.姐姐=false;
+}
+if(typeof data.explorationUnlocked.妹妹!=='boolean'){
+ data.explorationUnlocked.妹妹=false;
+}
+
+// Unlock permanently after completing 5 family tasks
+if(data.familyTaskProgress.姐姐.length>=5){
+ data.explorationUnlocked.姐姐=true;
+}
+if(data.familyTaskProgress.妹妹.length>=5){
+ data.explorationUnlocked.妹妹=true;
+}
+
+// Separate crystal collection for each sister
+if(!Array.isArray(data.progressNodes)){
+ data.progressNodes=[];
+}
+
+if(!data.progressNodesBySister){
+ data.progressNodesBySister={
+  姐姐:[...data.progressNodes],
+  妹妹:[...data.progressNodes]
+ };
+}
+
+if(!Array.isArray(data.progressNodesBySister.姐姐)){
+ data.progressNodesBySister.姐姐=[];
+}
+if(!Array.isArray(data.progressNodesBySister.妹妹)){
+ data.progressNodesBySister.妹妹=[];
+}
+
+// Independent Boss challenge records
+if(!data.bossChallenges){
+ data.bossChallenges={
+  姐姐:{active:[],defeated:[],encountered:[]},
+  妹妹:{active:[],defeated:[],encountered:[]}
+ };
+}
+
+['姐姐','妹妹'].forEach(name=>{
+ if(!data.bossChallenges[name]){
+  data.bossChallenges[name]={
+   active:[],
+   defeated:[],
+   encountered:[]
+  };
+ }
+
+ ['active','defeated','encountered'].forEach(key=>{
+  if(!Array.isArray(data.bossChallenges[name][key])){
+   data.bossChallenges[name][key]=[];
+  }
+ });
+});
+ if(!data.taskXP)data.taskXP={姐姐:0,妹妹:0};
 if(!Number.isFinite(data.taskXP.姐姐))data.taskXP.姐姐=0;
 if(!Number.isFinite(data.taskXP.妹妹))data.taskXP.妹妹=0;
 // Daily family task reward claims
