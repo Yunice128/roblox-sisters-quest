@@ -2255,27 +2255,41 @@ function playBossHitSound(){
  const audio=new AudioCtx();
  const now=audio.currentTime;
 
- // Deep body impact
+ // Main deep punch
  const low=audio.createOscillator();
  const lowGain=audio.createGain();
 
  low.type='sine';
- low.frequency.setValueAtTime(75,now);
- low.frequency.exponentialRampToValueAtTime(48,now+.09);
+ low.frequency.setValueAtTime(95,now);
+ low.frequency.exponentialRampToValueAtTime(58,now+.07);
 
- lowGain.gain.setValueAtTime(.8,now);
+ lowGain.gain.setValueAtTime(.85,now);
  lowGain.gain.exponentialRampToValueAtTime(
-  .001,now+.11
+  .001,now+.10
  );
 
  low.connect(lowGain);
  lowGain.connect(audio.destination);
 
- // Short solid impact
- const length=Math.floor(audio.sampleRate*.07);
- const buffer=audio.createBuffer(
-  1,length,audio.sampleRate
+ // Secondary body thump
+ const body=audio.createOscillator();
+ const bodyGain=audio.createGain();
+
+ body.type='triangle';
+ body.frequency.setValueAtTime(125,now+.015);
+ body.frequency.exponentialRampToValueAtTime(70,now+.10);
+
+ bodyGain.gain.setValueAtTime(.35,now+.015);
+ bodyGain.gain.exponentialRampToValueAtTime(
+  .001,now+.12
  );
+
+ body.connect(bodyGain);
+ bodyGain.connect(audio.destination);
+
+ // Soft impact texture
+ const length=Math.floor(audio.sampleRate*.045);
+ const buffer=audio.createBuffer(1,length,audio.sampleRate);
  const channel=buffer.getChannelData(0);
 
  for(let i=0;i<length;i++){
@@ -2288,11 +2302,11 @@ function playBossHitSound(){
 
  noise.buffer=buffer;
  filter.type='lowpass';
- filter.frequency.value=650;
+ filter.frequency.value=380;
 
- noiseGain.gain.setValueAtTime(.65,now);
+ noiseGain.gain.setValueAtTime(.25,now);
  noiseGain.gain.exponentialRampToValueAtTime(
-  .001,now+.065
+  .001,now+.045
  );
 
  noise.connect(filter);
@@ -2300,13 +2314,14 @@ function playBossHitSound(){
  noiseGain.connect(audio.destination);
 
  low.start(now);
- low.stop(now+.12);
+ low.stop(now+.11);
+ body.start(now+.015);
+ body.stop(now+.13);
  noise.start(now);
- noise.stop(now+.07);
+ noise.stop(now+.05);
 
  low.onended=()=>audio.close();
 }
-
 
 document.getElementById('bossAttackBtn').onclick=()=>{
  if(battleBossIndex===null)return;
