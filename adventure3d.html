@@ -1136,6 +1136,20 @@ bossRecord.active.forEach(bossIndex=>{
 
  section.appendChild(bossBox);
 }); 
+  // Defeated Boss history
+if(bossRecord.defeated.length>0){
+
+ const defeatedTitle=document.createElement('h3');
+ defeatedTitle.textContent='🏆 已击败的 Boss';
+ section.appendChild(defeatedTitle);
+
+ bossRecord.defeated.forEach(bossIndex=>{
+  const defeatedLine=document.createElement('p');
+  defeatedLine.textContent=
+   '✅ '+bossNames[bossIndex]+' — 已击败';
+  section.appendChild(defeatedLine);
+ });
+}
 list.appendChild(section);
  });
 
