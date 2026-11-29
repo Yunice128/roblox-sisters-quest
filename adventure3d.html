@@ -2535,8 +2535,9 @@ bossFigures.forEach((boss,index)=>{
    .15+Math.sin(t*2.5+index*1.7)*.3;
 
   boss.rotation.y=
-   boss.rotation.z=shake;
-   Math.sin(t*1.2+index*1.7)*.3;
+ Math.sin(t*1.2+index*1.7)*.3;
+
+boss.rotation.z=shake;
 
   boss.scale.set(scale,scale,scale);
  }
