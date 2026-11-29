@@ -1674,9 +1674,17 @@ function updateProgressNodeVisibility(){
  });
 }
 function collectProgressNode(node){
- if(data.progressNodes.includes(node.id))return;
+ if(!data.explorationUnlocked[active]){
+  hint('请先完成5项家庭任务，解锁探索！');
+  return;
+ }
 
- data.progressNodes.push(node.id);
+ const collected=data.progressNodesBySister[active];
+
+ if(collected.includes(node.id))return;
+
+ collected.push(node.id);
+
  data.xp+=5;
  data.characterCoins[active]+=2;
  node.group.visible=false;
@@ -1684,7 +1692,10 @@ function collectProgressNode(node){
  saveData();
  stats();
 
- hint('探索节点 '+(node.id+1)+'/50 完成！获得 5 XP 和 2 金币！');
+ hint(
+  active+'收集水晶 '+collected.length+
+  '/50！获得 5 XP 和 2 金币！'
+ );
 }
 
 // ===== BOSS ARENA DECORATION =====
