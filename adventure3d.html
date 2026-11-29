@@ -2151,15 +2151,24 @@ function renderBossBattle(){
   return;
  }
 
+ if(!record.hp)record.hp={};
+
  battleBossIndex=record.active[0];
- battleBossHP=BOSS_MAX_HP;
+
+ if(typeof record.hp[battleBossIndex]!=='number'){
+  record.hp[battleBossIndex]=BOSS_MAX_HP;
+ }
+
+ battleBossHP=record.hp[battleBossIndex];
 
  renderBossBattle();
 
  document.getElementById('bossBattleMessage').textContent=
-  '战斗开始！完成任务来削减 Boss HP。';
+  '战斗开始！点击攻击削减 Boss HP！';
 
  document.getElementById('bossBattlePanel').style.display='flex';
+
+ saveData();
 }
 document.getElementById('bossBattleClose').onclick=()=>{
  document.getElementById('bossBattlePanel').style.display='none';
