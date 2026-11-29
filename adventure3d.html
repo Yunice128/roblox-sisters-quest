@@ -1733,6 +1733,51 @@ const bossTaskRequirements=[
  [3,11],  // Slow Eater
  [9,16]   // Lazy Titan
 ];
+function recordBossTaskCompletion(name,taskIndex){
+
+ const sisters=['姐姐','妹妹'];
+
+ // Cooperation task: both sisters must complete it today
+ if(taskIndex===12){
+  const bothCompleted=
+   sisters.every(sister=>
+    data.familyTaskProgress[sister].includes(12)
+   );
+
+  if(!bothCompleted)return;
+
+  sisters.forEach(sister=>{
+   updateSisterBossProgress(sister,taskIndex);
+  });
+
+  return;
+ }
+
+ updateSisterBossProgress(name,taskIndex);
+}
+
+function updateSisterBossProgress(name,taskIndex){
+
+ const record=data.bossChallenges[name];
+
+ if(!record.progress){
+  record.progress={};
+ }
+
+ record.active.forEach(bossIndex=>{
+  const required=bossTaskRequirements[bossIndex];
+
+  if(!required.includes(taskIndex))return;
+
+  if(!Array.isArray(record.progress[bossIndex])){
+   record.progress[bossIndex]=[];
+  }
+
+  if(!record.progress[bossIndex].includes(taskIndex)){
+   record.progress[bossIndex].push(taskIndex);
+  }
+ });
+} 
 function triggerRandomBoss(){
  const record=data.bossChallenges[active];
 
