@@ -1894,11 +1894,16 @@ if(ownerMoving){
     const distance=Math.hypot(dx,dz);
 
     if(distance>.01){
-     const rubAmount=Math.sin(progress*Math.PI)*.35;
-     petGroup.position.x+=(dx/distance)*rubAmount;
-     petGroup.position.z+=(dz/distance)*rubAmount;
-     petGroup.rotation.y=Math.atan2(dx,dz);
-    }
+ const rubAmount=Math.sin(progress*Math.PI)*.32;
+
+ const rubX=petTarget.x+(dx/distance)*rubAmount;
+ const rubZ=petTarget.z+(dz/distance)*rubAmount;
+
+ petGroup.position.x+=(rubX-petGroup.position.x)*Math.min(1,dt*8);
+ petGroup.position.z+=(rubZ-petGroup.position.z)*Math.min(1,dt*8);
+
+ petGroup.rotation.y=Math.atan2(dx,dz);
+}
 
     petGroup.rotation.z=
      Math.sin(progress*Math.PI*2)*.025;
