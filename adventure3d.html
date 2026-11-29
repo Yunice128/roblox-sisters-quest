@@ -1884,9 +1884,13 @@ function updateSisterBossProgress(name,taskIndex){
 
   const completed=record.progress[bossIndex];
 
-  if(required.every(task=>
-   completed.includes(task)
-  )){
+  
+  if(
+   required.every(task=>completed.includes(task)) &&
+   record.hp &&
+   record.hp[bossIndex]===0
+  ){
+
    if(!record.defeated.includes(bossIndex)){
     record.defeated.push(bossIndex);
     defeatedNow.push(bossIndex);
