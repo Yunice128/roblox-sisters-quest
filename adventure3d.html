@@ -2241,22 +2241,50 @@ document.getElementById('bossAttackBtn').onclick=()=>{
  saveData();
 
  
+ 
  if(battleBossHP<=0){
-  updateSisterBossProgress(
-   active,
-   bossTaskRequirements[battleBossIndex][0]
-  );
+  const required=bossTaskRequirements[battleBossIndex];
+  const progress=record.progress[battleBossIndex]||[];
 
-  syncBossFigures(active);
+  if(required.every(task=>progress.includes(task))){
+   record.defeated.push(battleBossIndex);
 
-  if(!record.active.includes(battleBossIndex)){
+   record.active=record.active.filter(
+    index=>index!==battleBossIndex
+   );
+
+   if(!Array.isArray(record.collectibles)){
+    record.collectibles=[];
+   }
+
+   data.characterCoins[active]+=50;
+   data.gems+=3;
+
+   const itemId='boss_trophy_'+battleBossIndex;
+
+   if(!record.collectibles.includes(itemId)){
+    record.collectibles.push(itemId);
+   }
+
+   showRewardPopup(
+    '🏆 '+active+'击败 '+bossNames[battleBossIndex]+'！\n'+
+    '🪙 +50 金币  💎 +3 宝石\n'+
+    '🎁 获得专属 Boss 收藏品！'
+   );
+
    document.getElementById('bossBattleMessage').textContent=
-    '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！';
+    '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！';
+
+   stats();
   }else{
    document.getElementById('bossBattleMessage').textContent=
     '💥 Boss HP 已归零！还需要完成指定任务才能获胜！';
   }
+
+  syncBossFigures(active);
+  saveData();
  }
+
 
 };
 // ===== CHEST REWARD =====
