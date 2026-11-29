@@ -1811,6 +1811,8 @@ follower.group.rotation.y=p.rotation.y;
 
   if(isResting){
    petGroup.rotation.y=0;
+  }else if(!ownerMoving){
+   petGroup.rotation.y=owner.rotation.y;
   }else{
    const dx=owner.position.x-petGroup.position.x;
    const dz=owner.position.z-petGroup.position.z;
