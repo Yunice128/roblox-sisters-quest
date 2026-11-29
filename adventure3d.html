@@ -800,6 +800,20 @@ if(!data.bossChallenges){
   }
  });
 });
+ // Persistent progress for each Boss challenge
+['姐姐','妹妹'].forEach(name=>{
+ const record=data.bossChallenges[name];
+
+ if(!record.progress){
+  record.progress={};
+ }
+
+ record.active.forEach(bossIndex=>{
+  if(!Array.isArray(record.progress[bossIndex])){
+   record.progress[bossIndex]=[];
+  }
+ });
+});
  if(!data.taskXP)data.taskXP={姐姐:0,妹妹:0};
 if(!Number.isFinite(data.taskXP.姐姐))data.taskXP.姐姐=0;
 if(!Number.isFinite(data.taskXP.妹妹))data.taskXP.妹妹=0;
