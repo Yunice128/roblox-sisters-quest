@@ -706,7 +706,21 @@ if(!Array.isArray(data.familyTaskProgress.妹妹))data.familyTaskProgress.妹妹
 if(!data.taskXP)data.taskXP={姐姐:0,妹妹:0};
 if(!Number.isFinite(data.taskXP.姐姐))data.taskXP.姐姐=0;
 if(!Number.isFinite(data.taskXP.妹妹))data.taskXP.妹妹=0;
-
+// Daily family task reward claims
+if(!data.familyTaskRewards||
+ data.familyTaskRewards.date!==todayTaskDate){
+ data.familyTaskRewards={
+  date:todayTaskDate,
+  姐姐:[],
+  妹妹:[]
+ };
+}
+if(!Array.isArray(data.familyTaskRewards.姐姐)){
+ data.familyTaskRewards.姐姐=[];
+}
+if(!Array.isArray(data.familyTaskRewards.妹妹)){
+ data.familyTaskRewards.妹妹=[];
+}
 // Daily collection progress
 const todayKey=kualaLumpurDate();
 if(!data.dailyCollection||data.dailyCollection.date!==todayKey){
