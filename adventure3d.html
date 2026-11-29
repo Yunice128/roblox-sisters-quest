@@ -1852,46 +1852,8 @@ const moving=move.lengthSq()>.015;
 
 // ===== BUILDING WALL COLLISION =====
 function canMoveRoom(previous,next){
- for(const b of buildings){
-  const cx=habitCity.position.x+b.x;
-  const cz=habitCity.position.z+b.z;
-
-  const half=b.label==='PET CENTER'?2.7:1.7;
-
-  const wasInside=
-   Math.abs(previous.x-cx)<half &&
-   Math.abs(previous.z-cz)<half;
-
-  const willInside=
-   Math.abs(next.x-cx)<half &&
-   Math.abs(next.z-cz)<half;
-
-  // Crossing a building wall
-  if(wasInside!==willInside){
-   const frontZ=cz+half;
-   const crossingFront=
-    (previous.z>frontZ && next.z<=frontZ) ||
-    (previous.z<=frontZ && next.z>frontZ);
-
-   const nearDoor=
-    Math.abs((previous.x+next.x)/2-cx)<
-    (b.label==='PET CENTER'?1.5:1.2);
-
-   if(!crossingFront || !nearDoor){
-    return false;
-   }
-  }
- }
  return true;
 }
-
-if(moving){
- move.normalize();
-
- const next=p.position.clone().addScaledVector(
-  move,5.2*dt
- );
-
  if(canMoveRoom(p.position,next)){
   p.position.copy(next);
  }
