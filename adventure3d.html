@@ -1787,8 +1787,10 @@ follower.group.rotation.y=p.rotation.y;
    );
 
       petTarget=owner.position.clone()
-    .addScaledVector(back,ownerMoving?1.25:.65)
-    .addScaledVector(side,i===0?-.65:.65);
+ .addScaledVector(back,ownerMoving?1.25:0)
+ .addScaledVector(side,ownerMoving
+  ?(i===0?-.65:.65)
+  :(i===0?-1.05:1.05));
   }
 
   petTarget.x=THREE.MathUtils.clamp(petTarget.x,-20,20);
