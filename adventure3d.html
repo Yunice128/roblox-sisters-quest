@@ -430,27 +430,6 @@ box(habitCity,1.8,1.0,.12,
 box(habitCity,1.9,.1,.15,
  mat(0xffd45c),-6,2.55,-3.48);
 
-// ===== MAGIC SHOP ROOM =====
-
-// Shop counter
-box(habitCity,1.9,.8,.6,
- mat(0x7546a8),0,.42,-2.85);
-
-box(habitCity,2.05,.12,.7,
- mat(0xffd45c),0,.85,-2.85);
-
-// Magic display shelf
-box(habitCity,1.8,1.5,.15,
- mat(0x53618e),0,1.0,-3.48);
-
-// Magic crystal
-const roomCrystal=new THREE.Mesh(
- new THREE.OctahedronGeometry(.42),
- mat(0x9c65ff)
-);
-roomCrystal.position.set(0,1.65,-3.2);
-habitCity.add(roomCrystal);
-
 // ===== PET CENTER ROOM =====
 
 // ===== BLUE PURPLE PET CENTER FLOOR =====
