@@ -267,117 +267,15 @@ const buildings=[
  {x:-6,z:-2,color:0xffb86b,label:'FAMILY TASK'},
  {x:6,z:-2,color:0xc49be8,label:'PET CENTER'}
 ];
-const buildingDoors=[];
-const buildingRoofs=[];
-buildings.forEach(b=>{
- 
- // Building body
- const isPetCenter=b.label==='PET CENTER';
- const roomSize=isPetCenter?5.2:3.2;
- const halfSize=isPetCenter?2.65:1.63;
- const wallLength=isPetCenter?5.4:3.4;
- const frontWallWidth=isPetCenter?1.3:.45;
- const doorHalf=isPetCenter?1.4:1.25;
- const frontZ=isPetCenter?2.65:1.63;
- const doorZ=isPetCenter?2.8:1.78;
- const wallHeight=isPetCenter?.85:3.1;
- const wallY=wallHeight/2;
- const wallMaterial=mat(
-  isPetCenter?0x777fe8:b.color
- );
-
- // Interior floor
- box(habitCity,roomSize,.12,roomSize,
-  mat(0xe8d9bd),b.x,-.11,b.z);
-
- // Left wall
- box(habitCity,.14,wallHeight,wallLength,
-  wallMaterial,b.x-halfSize,wallY,b.z);
-
- // Right wall
- box(habitCity,.14,wallHeight,wallLength,
-  wallMaterial,b.x+halfSize,wallY,b.z);
-
- // Back wall
- box(habitCity,wallLength,wallHeight,.14,
-  wallMaterial,b.x,wallY,b.z-halfSize);
-
- // Front wall sections
- box(habitCity,frontWallWidth,wallHeight,.14,
-  wallMaterial,b.x-(isPetCenter?2:1.475),wallY,b.z+halfSize);
-
- box(habitCity,frontWallWidth,wallHeight,.14,
-  wallMaterial,b.x+(isPetCenter?2:1.475),wallY,b.z+halfSize);
-
- // Original entrance header for other buildings
- if(!isPetCenter){
-  box(habitCity,3.4,.4,.14,
-   wallMaterial,b.x,2.9,b.z+1.63);
- }
-
- // Roof
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(
-   isPetCenter?3.2:2.4,
-   isPetCenter?1.8:1.5,
-   4
-  ),
-  mat(0x7546a8)
- );
- roof.position.set(
-  b.x,
-  isPetCenter?4.0:3.85,
-  b.z
- );
- roof.rotation.y=Math.PI/4;
- habitCity.add(roof);
- buildingRoofs.push(roof);
-
- // Double doors
- const doorGroup=new THREE.Group();
- doorGroup.position.set(b.x,0,b.z+doorZ);
- habitCity.add(doorGroup);
-
- const leftHinge=new THREE.Group();
- leftHinge.position.set(-doorHalf,0,0);
- doorGroup.add(leftHinge);
-
- box(
-  leftHinge,
-  doorHalf,2.65,.12,
-  mat(0x70452e),
-  doorHalf/2,1.325,0
-const buildingDoors=[];
-const buildingRoofs=[];
-
 buildings.forEach(b=>{
  const isPetCenter=b.label==='PET CENTER';
 
  // Open-air floor
+ const floorSize=isPetCenter?5.2:5.2;
+
  box(
   habitCity,
-  5.2,.12,5.2,
-  mat(isPetCenter?0xd9ccff:0xe8d9bd),
-  b.x,-.11,b.z
- );
-
- // Floating area sign
- const canvas=document.createElement('canvas');
- canvas.width=768;
- canvas.height=192;
-
- const ctx=canvas.getContext('2d');
- ctx.fillStyle=isPetCenter?'#514080':'#a45b35';
-const buildingDoors=[];
-const buildingRoofs=[];
-
-buildings.forEach(b=>{
- const isPetCenter=b.label==='PET CENTER';
-
- // Open-air floor
- box(
-  habitCity,
-  5.2,.12,5.2,
+  floorSize,.12,floorSize,
   mat(isPetCenter?0xd9ccff:0xe8d9bd),
   b.x,-.11,b.z
  );
