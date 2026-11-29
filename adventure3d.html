@@ -2240,10 +2240,24 @@ document.getElementById('bossAttackBtn').onclick=()=>{
 
  saveData();
 
+ 
  if(battleBossHP<=0){
-  document.getElementById('bossBattleMessage').textContent=
-   '💥 Boss HP 已归零！等待完成任务取得胜利！';
+  updateSisterBossProgress(
+   active,
+   bossTaskRequirements[battleBossIndex][0]
+  );
+
+  syncBossFigures(active);
+
+  if(!record.active.includes(battleBossIndex)){
+   document.getElementById('bossBattleMessage').textContent=
+    '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！';
+  }else{
+   document.getElementById('bossBattleMessage').textContent=
+    '💥 Boss HP 已归零！还需要完成指定任务才能获胜！';
+  }
  }
+
 };
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
