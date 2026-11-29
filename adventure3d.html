@@ -754,7 +754,7 @@ function stats(){
 function renderFamilyTasks(){
  const list=document.getElementById('taskList');
  list.innerHTML='';
- ['姐姐','妹妹'].forEach(name=>{
+ [active].forEach(name=>{
   const done=data.familyTaskProgress[name];
   const section=document.createElement('div');
   section.className='task-section';
