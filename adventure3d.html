@@ -669,7 +669,16 @@ function hint(message){
  if(hintTimer)clearTimeout(hintTimer);
  hintTimer=setTimeout(()=>el.style.display='none',3000);
 }
+function showRewardPopup(message){
+ const pop=document.createElement('div');
+ pop.className='reward-pop';
+ pop.textContent=message;
+ document.body.appendChild(pop);
 
+ setTimeout(()=>{
+  pop.remove();
+ },1700);
+}
 // ===== SAVE DATA =====
 function kualaLumpurDate(){
  const parts=new Intl.DateTimeFormat('en-GB',{
