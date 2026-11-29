@@ -371,46 +371,47 @@ buildings.forEach(b=>{
  const frameX=isPetCenter?1.5:1.3;
 
  box(habitCity,.13,2.9,.16,
-  gold,b.x-frameX,1.45,b.z+doorZ);
+buildings.forEach(b=>{
+ const isPetCenter=b.label==='PET CENTER';
 
- box(habitCity,.13,2.9,.16,
-  gold,b.x+frameX,1.45,b.z+doorZ);
+ // Open-air floor
+ const floorSize=isPetCenter?5.2:5.2;
 
- box(habitCity,isPetCenter?2.9:1.65,.15,.18,
-  gold,b.x,2.95,b.z+doorZ);
+ box(
+  habitCity,
+  floorSize,.12,floorSize,
+  mat(isPetCenter?0xd9ccff:0xe8d9bd),
+  b.x,-.11,b.z
+ );
 
- // Entrance steps
- box(habitCity,isPetCenter?3.2:1.9,.16,.55,
-  mat(0xc9b9a5),b.x,.12,b.z+doorZ+.37);
-
- box(habitCity,isPetCenter?3.4:2.1,.12,.55,
-  mat(0xe2d4bd),b.x,.06,b.z+doorZ+.77);
-
- // Original signboard
+ // Floating area sign
  const canvas=document.createElement('canvas');
  canvas.width=768;
  canvas.height=192;
+
  const ctx=canvas.getContext('2d');
- ctx.fillStyle='#48266f';
+ ctx.fillStyle=isPetCenter?'#514080':'#a45b35';
  ctx.fillRect(0,0,768,192);
+
  ctx.strokeStyle='#ffd45c';
  ctx.lineWidth=10;
  ctx.strokeRect(6,6,756,180);
+
  ctx.fillStyle='#ffe28a';
  ctx.font='bold 52px Arial';
  ctx.textAlign='center';
  ctx.textBaseline='middle';
  ctx.fillText(b.label,384,96);
 
- const texture=new THREE.CanvasTexture(canvas);
  const sign=new THREE.Mesh(
-  new THREE.PlaneGeometry(2.2,.55),
+  new THREE.PlaneGeometry(3.0,.75),
   new THREE.MeshBasicMaterial({
-   map:texture,
+   map:new THREE.CanvasTexture(canvas),
    side:THREE.DoubleSide
   })
  );
- sign.position.set(b.x,3.15,b.z+2.65);
+
+ sign.position.set(b.x,2.8,b.z+2.8);
  habitCity.add(sign);
 });
 
