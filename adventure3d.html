@@ -1874,12 +1874,19 @@ if(ownerMoving){
     if(i===1&&petGroup.userData.tail){
      petGroup.userData.tail.rotation.y=
       Math.sin(progress*Math.PI*8)*.65;
+     petGroup.rotation.z=
+ Math.sin(progress*Math.PI*4)*.12;
     }
    }
   }else if(action.type){
-   action.type='';
-   petGroup.rotation.x=0;
-  }
+ action.type='';
+ petGroup.rotation.x=0;
+ petGroup.rotation.z=0;
+
+ if(petGroup.userData.tail){
+  petGroup.userData.tail.rotation.y=0;
+ }
+}
  });
 
 
