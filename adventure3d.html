@@ -973,6 +973,7 @@ pets.forEach((pet,index)=>{
 });
 
 const petActions=pets.map(()=>({type:'',start:0,until:0,baseY:0,baseRotation:0}));
+const petAffectionWasMoving=pets.map(()=>false); 
 const heartParticles=[];
 let selectedPet=0;
 let skillMarkerExpires=0;
@@ -1768,7 +1769,16 @@ follower.group.rotation.y=p.rotation.y;
    Math.abs(owner.position.z-11)<2.35;
 
   const ownerMoving=owner===p?moving:followMoving;
+// 主人停下来时，宠物主动撒娇一次
+if(ownerMoving){
+ petAffectionWasMoving[i]=true;
+}else if(petAffectionWasMoving[i]&&!isResting){
+ petAffectionWasMoving[i]=false;
 
+ if(clock.elapsedTime>=petActions[i].until){
+  playPetEat(i);
+ }
+}
   let petTarget;
 
   if(isResting){
