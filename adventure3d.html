@@ -1927,13 +1927,8 @@ function triggerRandomBoss(){
 
  record.progress[bossIndex]=[];
 
-// Show the triggered Boss in the Arena
-currentBossIndex=bossIndex;
-
-bossFigures.forEach((figure,index)=>{
- figure.visible=index===bossIndex;
- figure.position.set(0,0,0);
-});
+// Update all active Bosses in the Arena
+syncBossFigures();
 
 saveData();
 
