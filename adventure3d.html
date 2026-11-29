@@ -575,10 +575,10 @@ box(taskBoard,2.2,1.6,.18,mat(0x7546a8),0,1.5,0);
 box(taskBoard,2.35,.18,.25,gold,0,2.35,0);
 
 // Magic shop interaction location
-const magicShopPosition=new THREE.Vector3(-16,0,0);
+const magicShopPosition=new THREE.Vector3(12,0,12);
 // Open Magic Shop structure
 const magicShop=new THREE.Group();
-magicShop.position.set(-16,0,0);
+magicShop.position.set(12,0,3);
 scene.add(magicShop);
 
 // Purple floor
@@ -2313,22 +2313,7 @@ const dist=insideRoom
  }
 
  checkDistance(taskNPC.position,'task',null,3.2);
- // Magic Shop area interaction
-const shopDistance=Math.min(
- Math.hypot(
-  Math.max(Math.abs(p.position.x+16)-8,0),
-  Math.max(Math.abs(p.position.z)-7,0)
- ),
- Math.hypot(
-  Math.max(Math.abs(follower.group.position.x+16)-8,0),
-  Math.max(Math.abs(follower.group.position.z)-7,0)
- )
-);
-
-if(shopDistance<2.5&&shopDistance<closestDistance){
- closest={type:'shop',object:null};
- closestDistance=shopDistance;
-}
+ checkDistance(magicShopPosition,'shop',null,3.5);
 checkDistance(petCenterPosition,'petCenter',null,3.5);
  // Pet interaction: each sister can play with her own pet
 pets.forEach((pet,index)=>{
