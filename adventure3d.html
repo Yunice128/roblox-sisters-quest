@@ -2248,6 +2248,7 @@ document.getElementById('bossBattleClose').onclick=()=>{
 };
 // ===== BOSS HIT SOUND =====
 
+
 function playBossHitSound(){
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx)return;
@@ -2255,40 +2256,40 @@ function playBossHitSound(){
  const audio=new AudioCtx();
  const now=audio.currentTime;
 
- // Main deep punch
+ // Deep body impact
  const low=audio.createOscillator();
  const lowGain=audio.createGain();
 
  low.type='sine';
- low.frequency.setValueAtTime(95,now);
- low.frequency.exponentialRampToValueAtTime(58,now+.07);
+ low.frequency.setValueAtTime(90,now);
+ low.frequency.exponentialRampToValueAtTime(55,now+.09);
 
- lowGain.gain.setValueAtTime(.85,now);
+ lowGain.gain.setValueAtTime(.8,now);
  lowGain.gain.exponentialRampToValueAtTime(
-  .001,now+.10
+  .001,now+.12
  );
 
  low.connect(lowGain);
  lowGain.connect(audio.destination);
 
- // Secondary body thump
- const body=audio.createOscillator();
- const bodyGain=audio.createGain();
+ // Mid punch impact
+ const mid=audio.createOscillator();
+ const midGain=audio.createGain();
 
- body.type='triangle';
- body.frequency.setValueAtTime(125,now+.015);
- body.frequency.exponentialRampToValueAtTime(70,now+.10);
+ mid.type='triangle';
+ mid.frequency.setValueAtTime(210,now);
+ mid.frequency.exponentialRampToValueAtTime(115,now+.065);
 
- bodyGain.gain.setValueAtTime(.35,now+.015);
- bodyGain.gain.exponentialRampToValueAtTime(
-  .001,now+.12
+ midGain.gain.setValueAtTime(.42,now);
+ midGain.gain.exponentialRampToValueAtTime(
+  .001,now+.075
  );
 
- body.connect(bodyGain);
- bodyGain.connect(audio.destination);
+ mid.connect(midGain);
+ midGain.connect(audio.destination);
 
- // Soft impact texture
- const length=Math.floor(audio.sampleRate*.045);
+ // Short impact texture
+ const length=Math.floor(audio.sampleRate*.055);
  const buffer=audio.createBuffer(1,length,audio.sampleRate);
  const channel=buffer.getChannelData(0);
 
@@ -2301,12 +2302,13 @@ function playBossHitSound(){
  const noiseGain=audio.createGain();
 
  noise.buffer=buffer;
- filter.type='lowpass';
- filter.frequency.value=380;
+ filter.type='bandpass';
+ filter.frequency.value=750;
+ filter.Q.value=1.1;
 
- noiseGain.gain.setValueAtTime(.25,now);
+ noiseGain.gain.setValueAtTime(.28,now);
  noiseGain.gain.exponentialRampToValueAtTime(
-  .001,now+.045
+  .001,now+.05
  );
 
  noise.connect(filter);
@@ -2314,14 +2316,15 @@ function playBossHitSound(){
  noiseGain.connect(audio.destination);
 
  low.start(now);
- low.stop(now+.11);
- body.start(now+.015);
- body.stop(now+.13);
+ low.stop(now+.13);
+ mid.start(now);
+ mid.stop(now+.08);
  noise.start(now);
- noise.stop(now+.05);
+ noise.stop(now+.06);
 
  low.onended=()=>audio.close();
 }
+
 
 document.getElementById('bossAttackBtn').onclick=()=>{
  if(battleBossIndex===null)return;
