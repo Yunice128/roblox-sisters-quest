@@ -977,7 +977,58 @@ milestones.forEach(reward=>{
  item.append(info,btn);
  section.appendChild(item);
 });
+// Consecutive day streak rewards
+const streakTitle=document.createElement('h3');
+streakTitle.textContent='🔥 连续打卡奖励';
+section.appendChild(streakTitle);
 
+const streakRewards=[
+ {days:3,coins:30,gems:0},
+ {days:7,coins:80,gems:0},
+ {days:14,coins:180,gems:10}
+];
+
+streakRewards.forEach(reward=>{
+ const claimed=streak.claimed.includes(reward.days);
+ const eligible=streak.days>=reward.days;
+
+ const item=document.createElement('div');
+ item.className='task-row';
+
+ const info=document.createElement('div');
+ info.className='task-info';
+ info.innerHTML='<b>连续 '+reward.days+' 天</b><br>'+
+  '🪙 '+reward.coins+' 金币'+
+  (reward.gems?' + 💎 '+reward.gems+' 宝石':'');
+
+ const btn=document.createElement('button');
+ btn.textContent=claimed?'已领取 ✓':
+  eligible?'领取奖励':'尚未达成';
+ btn.disabled=claimed||!eligible;
+
+ btn.onclick=()=>{
+  if(claimed||streak.days<reward.days)return;
+
+  data.characterCoins[name]+=reward.coins;
+  data.gems+=reward.gems;
+  streak.claimed.push(reward.days);
+
+  saveData();
+  stats();
+  hint('🎁 '+name+'领取了连续打卡奖励！');
+
+  showRewardPopup(
+   '🎉 '+name+'获得连续打卡奖励！\n'+
+   '🪙 +'+reward.coins+' 金币'+
+   (reward.gems?'  💎 +'+reward.gems+' 宝石':'')
+  );
+
+  renderFamilyTasks();
+ };
+
+ item.append(info,btn);
+ section.appendChild(item);
+});
 list.appendChild(section);
  });
 
