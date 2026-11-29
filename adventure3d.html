@@ -600,6 +600,29 @@ box(magicShop,5.8,.85,.22,
 
 box(magicShop,5.95,.12,.3,
  gold,0,3.82,-1.9);
+// Magic Shop sign text
+const shopCanvas=document.createElement('canvas');
+shopCanvas.width=512;
+shopCanvas.height=128;
+
+const shopCtx=shopCanvas.getContext('2d');
+shopCtx.clearRect(0,0,512,128);
+shopCtx.fillStyle='#fff0a8';
+shopCtx.font='bold 64px Arial';
+shopCtx.textAlign='center';
+shopCtx.textBaseline='middle';
+shopCtx.fillText('MAGIC SHOP',256,64);
+
+const shopSign=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.8,.65),
+ new THREE.MeshBasicMaterial({
+  map:new THREE.CanvasTexture(shopCanvas),
+  transparent:true
+ })
+);
+
+shopSign.position.set(0,3.38,-1.77);
+magicShop.add(shopSign); 
  // Clothing display racks
 for(const rackX of [-2,2]){
  // Rack supports
