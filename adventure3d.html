@@ -2081,6 +2081,17 @@ const bossFigures=bossNames.map((name,index)=>{
  return figure;
 });
 let currentBossIndex=null;
+ // Restore active Boss after reloading the game
+const savedBossIndex=data.bossChallenges[active].active[0];
+
+if(Number.isInteger(savedBossIndex)&&bossFigures[savedBossIndex]){
+ currentBossIndex=savedBossIndex;
+
+ bossFigures.forEach((figure,index)=>{
+  figure.visible=index===savedBossIndex;
+  figure.position.set(0,0,0);
+ });
+}
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
