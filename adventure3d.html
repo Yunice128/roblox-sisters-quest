@@ -2753,6 +2753,8 @@ nearbyTarget=closest;
  interact.textContent='进入魔法商店';
 }else if(closest.type==='petCenter'){
  interact.textContent='进入宠物中心';
+   }else if(closest.type==='bossArena'){
+ interact.textContent='进入 Boss 战斗';
    }else if(closest.type==='pet'){
  const index=closest.object.index;
  interact.textContent=index===0
