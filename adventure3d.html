@@ -1508,6 +1508,9 @@ document.getElementById('switch').onclick=()=>{
  stats();
  hint(active+'带队，另一位自动跟随！');
 };
+ document.getElementById('switchTaskLeader').onclick=()=>{
+ document.getElementById('switch').click();
+};
 
 // ===== JOYSTICK =====
 const joy=document.getElementById('joystick');
