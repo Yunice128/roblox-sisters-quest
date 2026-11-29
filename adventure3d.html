@@ -822,7 +822,55 @@ function renderFamilyTasks(){
   const count=document.createElement('p');
   count.textContent='完成 '+done.length+' / 17 项';
   section.appendChild(count);
-  list.appendChild(section);
+
+// Daily milestone rewards
+const rewardTitle=document.createElement('h3');
+rewardTitle.textContent='🎁 每日阶段奖励';
+section.appendChild(rewardTitle);
+
+const milestones=[
+ {tasks:5,coins:20,gems:0},
+ {tasks:10,coins:40,gems:0},
+ {tasks:17,coins:80,gems:5}
+];
+
+milestones.forEach(reward=>{
+ const claimed=data.familyTaskRewards[name];
+ const isClaimed=claimed.includes(reward.tasks);
+ const eligible=done.length>=reward.tasks;
+
+ const item=document.createElement('div');
+ item.className='task-row';
+
+ const info=document.createElement('div');
+ info.className='task-info';
+ info.innerHTML='<b>完成 '+reward.tasks+' 项</b><br>'+
+  '🪙 '+reward.coins+' 金币'+
+  (reward.gems?' + 💎 '+reward.gems+' 宝石':'');
+
+ const btn=document.createElement('button');
+ btn.textContent=isClaimed?'已领取 ✓':
+  eligible?'领取奖励':'尚未达成';
+ btn.disabled=isClaimed||!eligible;
+
+ btn.onclick=()=>{
+  if(claimed.includes(reward.tasks)||done.length<reward.tasks)return;
+
+  data.characterCoins[name]+=reward.coins;
+  data.gems+=reward.gems;
+  claimed.push(reward.tasks);
+
+  saveData();
+  stats();
+  hint('🎁 '+name+'领取了阶段奖励！');
+  renderFamilyTasks();
+ };
+
+ item.append(info,btn);
+ section.appendChild(item);
+});
+
+list.appendChild(section);
  });
 
  document.getElementById('taskProgress').textContent=
