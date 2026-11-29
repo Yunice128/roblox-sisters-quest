@@ -943,6 +943,7 @@ function makePet(type){
   }
   const tail=new THREE.Mesh(new THREE.SphereGeometry(.2,7,5),lightFur);
   tail.position.set(0,.55,-.53);
+  tail.scale.set(.8,1,1.5);
   g.add(tail);
   g.userData.tail=tail;
  }
