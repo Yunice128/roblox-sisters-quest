@@ -2322,8 +2322,8 @@ function animate(){
  // ===== BOSS IDLE ANIMATION =====
 bossFigures.forEach((boss,index)=>{
  if(boss.visible){
-  boss.position.y=.08+Math.sin(t*2+index)*.12;
-  boss.rotation.y=Math.sin(t*.8+index)*.18;
+  boss.position.y=.15+Math.sin(t*2.5+index*1.7)*.3;
+  boss.rotation.y=Math.sin(t*1.2+index*1.7)*.3;
  }
 });
  const p=leader.group;
