@@ -795,6 +795,7 @@ function renderFamilyTasks(){
     if(done.includes(index))return;
     done.push(index);
     data.taskXP[name]+=task[2];
+    stats();
     saveData();
     renderFamilyTasks();
    };
