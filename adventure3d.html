@@ -795,6 +795,7 @@ function renderFamilyTasks(){
     if(done.includes(index))return;
     done.push(index);
     data.taskXP[name]+=task[2];
+    hint('🎉 '+name+'完成任务！⭐ +'+task[2]+' XP');
     stats();
     saveData();
     renderFamilyTasks();
