@@ -1665,7 +1665,7 @@ function canMoveRoom(previous,next){
   const cx=habitCity.position.x+b.x;
   const cz=habitCity.position.z+b.z;
 
-  const half=1.7;
+  const half=b.label==='PET CENTER'?2.7:1.7;
 
   const wasInside=
    Math.abs(previous.x-cx)<half &&
@@ -1683,7 +1683,8 @@ function canMoveRoom(previous,next){
     (previous.z<=frontZ && next.z>frontZ);
 
    const nearDoor=
-    Math.abs((previous.x+next.x)/2-cx)<1.2;
+    Math.abs((previous.x+next.x)/2-cx)<
+    (b.label==='PET CENTER'?1.5:1.2);
 
    if(!crossingFront || !nearDoor){
     return false;
@@ -1759,8 +1760,8 @@ follower.group.rotation.y=p.rotation.y;
   const petGroup=pet.group;
 
   const isResting=
-   Math.abs(owner.position.x-2)<1.35 &&
-   Math.abs(owner.position.z-11)<1.35;
+   Math.abs(owner.position.x-2)<2.35 &&
+   Math.abs(owner.position.z-11)<2.35;
 
   let petTarget;
 
@@ -1858,10 +1859,12 @@ const insideBuildingIndex=buildings.findIndex(b=>{
  const centerX=habitCity.position.x+b.x;
  const centerZ=habitCity.position.z+b.z;
 
- return (
-  Math.abs(p.position.x-centerX)<1.35 &&
-  Math.abs(p.position.z-centerZ)<1.35
- );
+ const roomRange=b.label==='PET CENTER'?2.35:1.35;
+
+return (
+ Math.abs(p.position.x-centerX)<roomRange &&
+ Math.abs(p.position.z-centerZ)<roomRange
+);
 });
 
 // Hide only the roof of the building being entered
@@ -1873,7 +1876,9 @@ buildingRoofs.forEach((roof,index)=>{
   p.position.x,p.position.y+1.45,p.position.z
  );
  const insideRoom=insideBuildingIndex!==-1;
-const dist=insideRoom?4.8:8.2;
+const dist=insideRoom
+ ?(insideBuildingIndex===2?6.0:4.8)
+ :8.2;
  const h=Math.cos(pitch)*dist;
  const v=insideRoom
  ? Math.sin(pitch)*dist+1.8
