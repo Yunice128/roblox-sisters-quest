@@ -1708,7 +1708,34 @@ const bossNames=[
  'Slow Eater',
  'Lazy Titan'
 ];
+function triggerRandomBoss(){
+ const record=data.bossChallenges[active];
 
+ const available=bossNames
+  .map((name,index)=>index)
+  .filter(index=>
+   !record.encountered.includes(index)
+  );
+
+ if(available.length===0)return false;
+
+ if(Math.random()>=0.15)return false;
+
+ const bossIndex=
+  available[Math.floor(Math.random()*available.length)];
+
+ record.encountered.push(bossIndex);
+ record.active.push(bossIndex);
+
+ saveData();
+
+ hint(
+  '⚠️ '+active+'触发了 Boss：'+
+  bossNames[bossIndex]+'！'
+ );
+
+ return true;
+}
 const bossArena=new THREE.Group();
 bossArena.position.set(0,0,-17);
 scene.add(bossArena);
