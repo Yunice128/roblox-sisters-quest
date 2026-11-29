@@ -1440,6 +1440,9 @@ document.getElementById('interact').onclick=()=>{
   openMagicShop();
 }else if(nearbyTarget.type==='petCenter'){
   openPetPanel(active==='姐姐'?0:1);
+  }else if(nearbyTarget.type==='pet'){
+  playPetAction(nearbyTarget.object.index);
+  hint('宠物开心地和你玩耍！');
 }else if(nearbyTarget.type==='node'){
   collectProgressNode(nearbyTarget.object);
  }
@@ -1889,6 +1892,24 @@ const dist=insideRoom?4.8:8.2;
  checkDistance(taskNPC.position,'task',null,3.2);
  checkDistance(magicShopPosition,'shop',null,3.5);
 checkDistance(petCenterPosition,'petCenter',null,3.5);
+ // Pet interaction: each sister can play with her own pet
+pets.forEach((pet,index)=>{
+ const owner=sisters[index].group;
+
+ const isInside=
+  Math.abs(owner.position.x-2)<1.35 &&
+  Math.abs(owner.position.z-11)<1.35;
+
+ const d=owner.position.distanceTo(pet.group.position);
+
+ if(isInside&&d<2.5&&d<closestDistance){
+  closest={
+   type:'pet',
+   object:{index}
+  };
+  closestDistance=d;
+ }
+});
  if(!opened){
   checkDistance(chest.position,'chest',null,3);
  }
@@ -1922,6 +1943,11 @@ checkDistance(petCenterPosition,'petCenter',null,3.5);
  interact.textContent='进入魔法商店';
 }else if(closest.type==='petCenter'){
  interact.textContent='进入宠物中心';
+   }else if(closest.type==='pet'){
+ const index=closest.object.index;
+ interact.textContent=index===0
+  ?'和紫色兔兔玩耍'
+  :'和蓝色狐狸玩耍';
 }else if(closest.type==='pickup'){
    interact.textContent='收集 '+closest.object.definition.emoji;
   }else if(closest.type==='node'){
