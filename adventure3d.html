@@ -632,6 +632,7 @@ sisters[1].group.position.set(1.15,0,6.35);
 let leader=sisters[0],follower=sisters[1],active='姐姐';
 let mx=0,my=0,angle=0,pitch=.23,vy=0,onGround=true;
 let nearbyTarget=null,nearbyOpened=false;
+let petTargetLastSeen=0;
 let hintTimer=null;
 
 function hint(message){
@@ -1945,7 +1946,18 @@ pets.forEach((pet,index)=>{
   }
  });
 
- nearbyTarget=closest;
+ if(closest && closest.type==='pet'){
+ petTargetLastSeen=Date.now();
+}else if(
+ !closest &&
+ nearbyTarget &&
+ nearbyTarget.type==='pet' &&
+ Date.now()-petTargetLastSeen<1000
+){
+ closest=nearbyTarget;
+}
+
+nearbyTarget=closest;
 
  const interact=document.getElementById('interact');
 
