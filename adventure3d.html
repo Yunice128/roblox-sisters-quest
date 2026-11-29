@@ -1098,6 +1098,44 @@ streakRewards.forEach(reward=>{
  item.append(info,btn);
  section.appendChild(item);
 });
+ // Boss challenge progress display
+const bossTitle=document.createElement('h3');
+bossTitle.textContent='👹 我的 Boss 挑战';
+section.appendChild(bossTitle);
+
+const bossRecord=data.bossChallenges[name];
+
+if(bossRecord.active.length===0){
+ const empty=document.createElement('p');
+ empty.textContent='目前没有进行中的 Boss 挑战。继续收集水晶，有机会触发 Boss！';
+ section.appendChild(empty);
+}
+
+bossRecord.active.forEach(bossIndex=>{
+ const required=bossTaskRequirements[bossIndex];
+ const completed=bossRecord.progress[bossIndex]||[];
+
+ const bossBox=document.createElement('div');
+ bossBox.className='task-row';
+ bossBox.style.display='block';
+
+ const bossName=document.createElement('h4');
+ bossName.textContent='👹 '+bossNames[bossIndex]+'（'+
+  completed.length+'/'+required.length+'）';
+ bossBox.appendChild(bossName);
+
+ required.forEach(taskIndex=>{
+  const taskLine=document.createElement('p');
+  const isDone=completed.includes(taskIndex);
+
+  taskLine.textContent=
+   (isDone?'✅ ':'⬜ ')+familyTasks[taskIndex][0];
+
+  bossBox.appendChild(taskLine);
+ });
+
+ section.appendChild(bossBox);
+}); 
 list.appendChild(section);
  });
 
