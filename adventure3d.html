@@ -1501,6 +1501,9 @@ document.getElementById('interact').onclick=()=>{
 document.getElementById('switch').onclick=()=>{
  [leader,follower]=[follower,leader];
  active=active==='姐姐'?'妹妹':'姐姐';
+ if(document.getElementById('taskPanel').style.display==='flex'){
+ renderFamilyTasks();
+}
  stats();
  hint(active+'带队，另一位自动跟随！');
 };
