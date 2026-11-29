@@ -1858,9 +1858,23 @@ if(ownerMoving){
     petGroup.position.y+=Math.sin(progress*Math.PI)*.95;
    }else if(action.type==='spin'){
     petGroup.rotation.y=action.baseRotation+progress*Math.PI*4;
-   }else if(action.type==='eat'){
+      }else if(action.type==='eat'){
     petGroup.position.y+=Math.sin(progress*Math.PI)*.16;
     petGroup.rotation.x=Math.sin(progress*Math.PI*4)*.12;
+
+    // Bunny ears move happily
+    if(i===0){
+     petGroup.userData.ears.forEach((ear,j)=>{
+      ear.rotation.z=(j===0?-.13:.13)
+       +Math.sin(progress*Math.PI*6)*.22;
+     });
+    }
+
+    // Fox tail wags left and right
+    if(i===1&&petGroup.userData.tail){
+     petGroup.userData.tail.rotation.y=
+      Math.sin(progress*Math.PI*8)*.65;
+    }
    }
   }else if(action.type){
    action.type='';
