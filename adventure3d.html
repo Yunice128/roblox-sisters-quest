@@ -2517,13 +2517,32 @@ function animate(){
 
  const dt=Math.min(clock.getDelta(),.04);
  const t=clock.elapsedTime;
- // ===== BOSS IDLE ANIMATION =====
+ 
+// ===== BOSS IDLE + HIT ANIMATION =====
 bossFigures.forEach((boss,index)=>{
  if(boss.visible){
-  boss.position.y=.15+Math.sin(t*2.5+index*1.7)*.3;
-  boss.rotation.y=Math.sin(t*1.2+index*1.7)*.3;
+  const hitUntil=boss.userData.hitUntil||0;
+  const isHit=t<hitUntil;
+
+  const hitProgress=isHit
+   ?(hitUntil-t)/0.35
+   :0;
+
+  const shake=isHit?Math.sin(t*65)*0.13*hitProgress:0;
+  const scale=1+(isHit?0.22*hitProgress:0);
+
+  boss.position.y=
+   .15+Math.sin(t*2.5+index*1.7)*.3;
+
+  boss.position.x+=shake;
+
+  boss.rotation.y=
+   Math.sin(t*1.2+index*1.7)*.3+shake;
+
+  boss.scale.set(scale,scale,scale);
  }
 });
+
  const p=leader.group;
 
  const forward=new THREE.Vector3(
