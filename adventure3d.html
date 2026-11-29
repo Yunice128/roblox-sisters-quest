@@ -944,8 +944,8 @@ function makePet(type){
   const tail=new THREE.Mesh(new THREE.SphereGeometry(.2,7,5),lightFur);
   tail.position.set(0,.55,-.53);
   g.add(tail);
- }  g.userData.tail=tail;
-
+  g.userData.tail=tail;
+ }
  for(const x of [-.12,.12])box(g,.055,.07,.035,petEye,x,.94,.515);
  const n=new THREE.Mesh(new THREE.SphereGeometry(.065,6,5),nose);
  n.position.set(0,.82,.54);
