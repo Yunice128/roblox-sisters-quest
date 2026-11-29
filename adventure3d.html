@@ -2559,6 +2559,12 @@ bossFigures.forEach((boss,index)=>{
 boss.rotation.z=shake;
 
   boss.scale.set(scale,scale,scale);
+  const isFlashing=t<(boss.userData.flashUntil||0);
+
+boss.userData.flashMaterials.forEach(material=>{
+ material.emissive.setHex(isFlashing?0xff0000:0x000000);
+ material.emissiveIntensity=isFlashing?1.5:0;
+});
  }
 });
 
