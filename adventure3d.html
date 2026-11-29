@@ -880,7 +880,26 @@ function renderFamilyTasks(){
    btn.onclick=()=>{
     if(done.includes(index))return;
     done.push(index);
-    data.taskXP[name]+=task[2];
+
+// Update daily streak
+const streak=data.familyTaskStreaks[name];
+const today=kualaLumpurDate();
+
+if(streak.lastDate!==today){
+ const yesterdayDate=new Date(today+'T00:00:00Z');
+ yesterdayDate.setUTCDate(yesterdayDate.getUTCDate()-1);
+ const yesterday=yesterdayDate.toISOString().slice(0,10);
+
+ if(streak.lastDate===yesterday){
+  streak.days++;
+ }else{
+  streak.days=1;
+ }
+
+ streak.lastDate=today;
+}
+
+data.taskXP[name]+=task[2];
     hint('🎉 '+name+'完成任务！⭐ +'+task[2]+' XP');
     stats();
     saveData();
