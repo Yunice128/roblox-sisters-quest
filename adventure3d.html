@@ -2147,7 +2147,8 @@ function renderBossBattle(){
  document.getElementById('bossHPBar').style.width=
   (battleBossHP/BOSS_MAX_HP*100)+'%';
 }
- function openBossBattle(){
+ 
+function openBossBattle(){
  const record=data.bossChallenges[active];
 
  if(!record.active.length){
@@ -2157,6 +2158,16 @@ function renderBossBattle(){
 
  if(!record.hp)record.hp={};
 
+ const select=document.getElementById('bossBattleSelect');
+ select.innerHTML='';
+
+ record.active.forEach(index=>{
+  const option=document.createElement('option');
+  option.value=String(index);
+  option.textContent=bossNames[index];
+  select.appendChild(option);
+ });
+
  battleBossIndex=record.active[0];
 
  if(typeof record.hp[battleBossIndex]!=='number'){
@@ -2164,6 +2175,7 @@ function renderBossBattle(){
  }
 
  battleBossHP=record.hp[battleBossIndex];
+ select.value=String(battleBossIndex);
 
  renderBossBattle();
 
@@ -2174,6 +2186,7 @@ function renderBossBattle(){
 
  saveData();
 }
+
 document.getElementById('bossBattleClose').onclick=()=>{
  document.getElementById('bossBattlePanel').style.display='none';
 };
