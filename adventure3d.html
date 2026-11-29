@@ -925,6 +925,13 @@ function renderFamilyTasks(){
     if(done.includes(index))return;
     done.push(index);
 
+const unlockedNow=
+ done.length>=5&&!data.explorationUnlocked[name];
+
+if(unlockedNow){
+ data.explorationUnlocked[name]=true;
+}
+
 // Update daily streak
 const streak=data.familyTaskStreaks[name];
 const today=kualaLumpurDate();
@@ -944,7 +951,11 @@ if(streak.lastDate!==today){
 }
 
 data.taskXP[name]+=task[2];
-    hint('🎉 '+name+'完成任务！⭐ +'+task[2]+' XP');
+    if(unlockedNow){
+ hint('🎉 '+name+'完成5项任务！探索水晶已解锁！');
+}else{
+ hint('🎉 '+name+'完成任务！⭐ +'+task[2]+' XP');
+}
     stats();
     saveData();
     renderFamilyTasks();
