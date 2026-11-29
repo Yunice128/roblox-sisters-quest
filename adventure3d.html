@@ -1763,9 +1763,11 @@ follower.group.rotation.y=p.rotation.y;
   const owner=sisters[i].group;
   const petGroup=pet.group;
 
-  const isResting=
+    const isResting=
    Math.abs(owner.position.x-2)<2.35 &&
    Math.abs(owner.position.z-11)<2.35;
+
+  const ownerMoving=owner===p?moving:followMoving;
 
   let petTarget;
 
@@ -1784,9 +1786,9 @@ follower.group.rotation.y=p.rotation.y;
     Math.cos(owner.rotation.y),0,-Math.sin(owner.rotation.y)
    );
 
-   petTarget=owner.position.clone()
-    .addScaledVector(back,1.25)
-    .addScaledVector(side,i===0?-.82:.82);
+      petTarget=owner.position.clone()
+    .addScaledVector(back,ownerMoving?1.25:.65)
+    .addScaledVector(side,i===0?-.65:.65);
   }
 
   petTarget.x=THREE.MathUtils.clamp(petTarget.x,-20,20);
@@ -1795,7 +1797,11 @@ follower.group.rotation.y=p.rotation.y;
   petGroup.position.x+=(petTarget.x-petGroup.position.x)*Math.min(1,dt*5);
   petGroup.position.z+=(petTarget.z-petGroup.position.z)*Math.min(1,dt*5);
 
-  const ownerMoving=owner===p?moving:followMoving;
+    if(!isResting&&!ownerMoving){
+   petGroup.rotation.x=Math.sin(t*3+i)*.08;
+  }else{
+   petGroup.rotation.x=0;
+  }
 
   petGroup.position.y=isResting
    ?.24+Math.sin(t*2+i)*.025
