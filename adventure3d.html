@@ -1844,19 +1844,36 @@ function updateSisterBossProgress(name,taskIndex){
  });
 
  if(defeatedNow.length>0){
-  record.active=record.active.filter(
-   index=>!defeatedNow.includes(index)
-  );
 
-  defeatedNow.forEach(bossIndex=>{
-   showRewardPopup(
-    '🏆 '+name+'击败了 Boss：'+
-    bossNames[bossIndex]+'！'
-   );
-  });
+ record.active=record.active.filter(
+  index=>!defeatedNow.includes(index)
+ );
 
-  saveData();
+ if(!Array.isArray(record.collectibles)){
+  record.collectibles=[];
  }
+
+ defeatedNow.forEach(bossIndex=>{
+
+  // Boss victory rewards
+  data.characterCoins[name]+=50;
+  data.gems+=3;
+
+  const itemId='boss_trophy_'+bossIndex;
+
+  if(!record.collectibles.includes(itemId)){
+   record.collectibles.push(itemId);
+  }
+
+  showRewardPopup(
+   '🏆 '+name+'击败 '+bossNames[bossIndex]+'！\n'+
+   '🪙 +50 金币  💎 +3 宝石\n'+
+   '🎁 获得专属 Boss 收藏品！'
+  );
+ });
+
+ stats();
+ saveData();
 }
 function triggerRandomBoss(){
  const record=data.bossChallenges[active];
