@@ -938,7 +938,7 @@ function renderFamilyTasks(){
    btn.onclick=()=>{
     if(done.includes(index))return;
     done.push(index);
-
+recordBossTaskCompletion(name,index);
 const unlockedNow=
  done.length>=5&&!data.explorationUnlocked[name];
 
