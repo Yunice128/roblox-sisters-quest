@@ -2177,9 +2177,27 @@ document.getElementById('bossBattleClose').onclick=()=>{
 document.getElementById('bossAttackBtn').onclick=()=>{
  if(battleBossIndex===null)return;
 
+ const record=data.bossChallenges[active];
+
+ if(!record.active.includes(battleBossIndex))return;
+
+ battleBossHP=Math.max(0,battleBossHP-10);
+
+ if(!record.hp)record.hp={};
+ record.hp[battleBossIndex]=battleBossHP;
+
+ renderBossBattle();
+
  document.getElementById('bossBattleMessage').textContent=
-  '攻击准备中！下一步将加入真正的攻击效果。';
-}; 
+  '⚔️ '+active+' 发动攻击！Boss 受到 10 点伤害！';
+
+ saveData();
+
+ if(battleBossHP<=0){
+  document.getElementById('bossBattleMessage').textContent=
+   '💥 Boss HP 已归零！等待完成任务取得胜利！';
+ }
+};
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
