@@ -914,7 +914,8 @@ function makePet(type){
  const petEye=mat(0x241a32);
  const nose=mat(bunny?0xff9fcf:0xffb36b);
  const g=new THREE.Group();
-
+ g.userData.ears=[];
+ g.userData.tail=null;
  const body=new THREE.Mesh(new THREE.SphereGeometry(.43,8,6),fur);
  body.scale.set(1.12,.88,1.25);
  body.position.y=.48;
@@ -928,6 +929,7 @@ function makePet(type){
   for(const x of [-.17,.17]){
    const ear=box(g,.15,.55,.13,fur,x,1.35,.18);
    ear.rotation.z=x<0?-.13:.13;
+      g.userData.ears.push(ear);
    box(g,.075,.38,.035,nose,x,1.36,.255);
   }
  }else{
@@ -942,7 +944,7 @@ function makePet(type){
   const tail=new THREE.Mesh(new THREE.SphereGeometry(.2,7,5),lightFur);
   tail.position.set(0,.55,-.53);
   g.add(tail);
- }
+ }  g.userData.tail=tail;
 
  for(const x of [-.12,.12])box(g,.055,.07,.035,petEye,x,.94,.515);
  const n=new THREE.Mesh(new THREE.SphereGeometry(.065,6,5),nose);
