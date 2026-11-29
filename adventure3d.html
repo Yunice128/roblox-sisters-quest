@@ -2161,6 +2161,16 @@ function renderBossBattle(){
 
  document.getElementById('bossBattlePanel').style.display='flex';
 }
+document.getElementById('bossBattleClose').onclick=()=>{
+ document.getElementById('bossBattlePanel').style.display='none';
+};
+
+document.getElementById('bossAttackBtn').onclick=()=>{
+ if(battleBossIndex===null)return;
+
+ document.getElementById('bossBattleMessage').textContent=
+  '攻击准备中！下一步将加入真正的攻击效果。';
+}; 
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
