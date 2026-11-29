@@ -1069,6 +1069,19 @@ function playPetAction(index){
 
  spawnPetHearts(index);
 }
+ function playPetAffection(index){
+ const action=petActions[index];
+ const now=clock.elapsedTime;
+
+ if(now<action.until)return;
+
+ action.type='rub';
+ action.start=now;
+ action.until=now+1.6;
+ action.baseRotation=pets[index].group.rotation.y;
+
+ spawnPetHearts(index);
+}
 function playPetEat(index){
  const action=petActions[index],pet=pets[index];
  action.type='eat';
