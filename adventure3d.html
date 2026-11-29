@@ -812,8 +812,7 @@ function renderFamilyTasks(){
  });
 
  document.getElementById('taskProgress').textContent=
-  '姐姐：'+data.familyTaskProgress.姐姐.length+'/17 · 妹妹：'+
-  data.familyTaskProgress.妹妹.length+'/17';
+  active+'：'+data.familyTaskProgress[active].length+'/17';
 }
 
 function openFamilyTasks(){
