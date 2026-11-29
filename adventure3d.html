@@ -1859,7 +1859,7 @@ if(ownerMoving){
    }else if(action.type==='spin'){
     petGroup.rotation.y=action.baseRotation+progress*Math.PI*4;
       }else if(action.type==='eat'){
-    petGroup.position.y+=Math.sin(progress*Math.PI)*.16;
+    petGroup.position.y+=Math.abs(Math.sin(progress*Math.PI*2))* .22;
     petGroup.rotation.x=Math.sin(progress*Math.PI*4)*.12;
 
     // Bunny ears move happily
