@@ -912,7 +912,20 @@ data.taskXP[name]+=task[2];
   const count=document.createElement('p');
   count.textContent='完成 '+done.length+' / 17 项';
   section.appendChild(count);
+// Daily task streak display
+const streak=data.familyTaskStreaks[name];
 
+const streakInfo=document.createElement('div');
+streakInfo.className='task-row';
+
+const streakText=document.createElement('div');
+streakText.className='task-info';
+streakText.innerHTML=
+ '<b>🔥 连续完成天数</b><br>'+
+ '目前连续：'+streak.days+' 天';
+
+streakInfo.appendChild(streakText);
+section.appendChild(streakInfo);
 // Daily milestone rewards
 const rewardTitle=document.createElement('h3');
 rewardTitle.textContent='🎁 每日阶段奖励';
