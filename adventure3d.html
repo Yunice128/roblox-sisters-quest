@@ -2143,6 +2143,24 @@ function renderBossBattle(){
  document.getElementById('bossHPBar').style.width=
   (battleBossHP/BOSS_MAX_HP*100)+'%';
 }
+ function openBossBattle(){
+ const record=data.bossChallenges[active];
+
+ if(!record.active.length){
+  hint(active+'目前没有正在挑战的 Boss');
+  return;
+ }
+
+ battleBossIndex=record.active[0];
+ battleBossHP=BOSS_MAX_HP;
+
+ renderBossBattle();
+
+ document.getElementById('bossBattleMessage').textContent=
+  '战斗开始！完成任务来削减 Boss HP。';
+
+ document.getElementById('bossBattlePanel').style.display='flex';
+}
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
