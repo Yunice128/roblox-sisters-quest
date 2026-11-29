@@ -897,6 +897,11 @@ milestones.forEach(reward=>{
   saveData();
   stats();
   hint('🎁 '+name+'领取了阶段奖励！');
+  showRewardPopup(
+ '🎉 '+name+'获得奖励！\n'+
+ '🪙 +'+reward.coins+' 金币'+
+ (reward.gems?'  💎 +'+reward.gems+' 宝石':'')
+);
   renderFamilyTasks();
  };
 
