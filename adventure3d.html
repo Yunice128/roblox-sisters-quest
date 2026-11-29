@@ -1025,16 +1025,30 @@ applyPetGrowthAppearance();
 
 function spawnPetHearts(index){
  const pet=pets[index];
+
  for(let i=0;i<5;i++){
+  const shape=new THREE.Shape();
+
+  shape.moveTo(0,0);
+  shape.bezierCurveTo(-.15,.18,-.38,.18,-.38,0);
+  shape.bezierCurveTo(-.38,-.18,-.15,-.32,0,-.48);
+  shape.bezierCurveTo(.15,-.32,.38,-.18,.38,0);
+  shape.bezierCurveTo(.38,.18,.15,.18,0,0);
+
   const heart=new THREE.Mesh(
-   new THREE.SphereGeometry(.12,8,6),
+   new THREE.ShapeGeometry(shape),
    new THREE.MeshBasicMaterial({
     color:index===0?0xff83c9:0x79d9ff,
-    transparent:true
+    transparent:true,
+    side:THREE.DoubleSide
    })
   );
+
   heart.position.copy(pet.group.position);
   heart.position.y+=1.2;
+  heart.position.x+=(Math.random()-.5)*.5;
+  heart.scale.setScalar(.8+Math.random()*.4);
+
   heartParticles.push({mesh:heart,life:1});
   scene.add(heart);
  }
