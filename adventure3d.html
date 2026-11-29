@@ -1904,6 +1904,13 @@ function updateSisterBossProgress(name,taskIndex){
   index=>!defeatedNow.includes(index)
  );
 
+ syncBossFigures(name);
+
+ if(name===active && defeatedNow.includes(battleBossIndex)){
+  document.getElementById('bossBattleMessage').textContent=
+   '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！';
+ }
+
  if(!Array.isArray(record.collectibles)){
   record.collectibles=[];
  }
