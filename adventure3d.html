@@ -2123,6 +2123,26 @@ function syncBossFigures(name=active){
 }
 
 syncBossFigures();
+ // ===== BOSS BATTLE STATE =====
+let battleBossIndex=null;
+let battleBossHP=100;
+const BOSS_MAX_HP=100;
+
+function renderBossBattle(){
+ if(battleBossIndex===null)return;
+
+ document.getElementById('bossBattleTitle').textContent=
+  '⚔️ '+bossNames[battleBossIndex];
+
+ document.getElementById('bossBattleInfo').textContent=
+  active+' 正在挑战 '+bossNames[battleBossIndex];
+
+ document.getElementById('bossHPText').textContent=
+  battleBossHP+' / '+BOSS_MAX_HP;
+
+ document.getElementById('bossHPBar').style.width=
+  (battleBossHP/BOSS_MAX_HP*100)+'%';
+}
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
