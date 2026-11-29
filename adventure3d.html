@@ -1960,6 +1960,119 @@ bossNames.forEach((name,i)=>{
  bossArena.add(crystal);
 });
 
+// ===== 3D BOSS MODELS =====
+function createBossFigure(index){
+ const group=new THREE.Group();
+
+ const colors=[
+  0xd94b4b,
+  0x65d5b5,
+  0x83a94c,
+  0x7777bb,
+  0x9b55d5,
+  0xe5a34c,
+  0x55556d
+ ];
+
+ const bodyMat=new THREE.MeshStandardMaterial({
+  color:colors[index],
+  roughness:.75
+ });
+
+ const darkMat=new THREE.MeshStandardMaterial({
+  color:0x29243a
+ });
+
+ const eyeMat=new THREE.MeshStandardMaterial({
+  color:0xffffff,
+  emissive:0xffffff,
+  emissiveIntensity:.3
+ });
+
+ // Body
+ const body=new THREE.Mesh(
+  index===2
+   ?new THREE.BoxGeometry(1.35,1.35,.85)
+   :new THREE.SphereGeometry(.8,16,12),
+  bodyMat
+ );
+ body.position.y=1.15;
+ body.scale.y=index===1?.7:1;
+ body.castShadow=true;
+ group.add(body);
+
+ // Head
+ const head=new THREE.Mesh(
+  new THREE.SphereGeometry(.55,16,12),
+  bodyMat
+ );
+ head.position.y=2.05;
+ head.castShadow=true;
+ group.add(head);
+
+ // Eyes
+ [-1,1].forEach(side=>{
+  const eye=new THREE.Mesh(
+   new THREE.SphereGeometry(.12,10,8),
+   eyeMat
+  );
+  eye.position.set(side*.22,2.12,.46);
+  group.add(eye);
+
+  // Horns
+  const horn=new THREE.Mesh(
+   new THREE.ConeGeometry(.18,.55,6),
+   darkMat
+  );
+  horn.position.set(side*.38,2.62,0);
+  horn.rotation.z=side*-.25;
+  group.add(horn);
+
+  // Arms
+  const arm=new THREE.Mesh(
+   new THREE.BoxGeometry(.32,.9,.35),
+   bodyMat
+  );
+  arm.position.set(side*.95,1.25,0);
+  arm.rotation.z=side*-.25;
+  group.add(arm);
+
+  // Legs
+  const leg=new THREE.Mesh(
+   new THREE.BoxGeometry(.38,.65,.4),
+   darkMat
+  );
+  leg.position.set(side*.35,.35,0);
+  group.add(leg);
+ });
+
+ // Dragon wings
+ if(index===4){
+  [-1,1].forEach(side=>{
+   const wing=new THREE.Mesh(
+    new THREE.ConeGeometry(.65,1.25,4),
+    bodyMat
+   );
+   wing.position.set(side*1.05,1.7,-.25);
+   wing.rotation.z=side*-.9;
+   group.add(wing);
+  });
+ }
+
+ group.traverse(object=>{
+  if(object.isMesh)object.castShadow=true;
+ });
+
+ group.visible=false;
+ return group;
+}
+
+const bossFigures=bossNames.map((name,index)=>{
+ const figure=createBossFigure(index);
+ bossArena.add(figure);
+ return figure;
+});
+
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
