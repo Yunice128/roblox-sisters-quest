@@ -1802,7 +1802,9 @@ function updateSisterBossProgress(name,taskIndex){
   record.progress={};
  }
 
- record.active.forEach(bossIndex=>{
+ const defeatedNow=[];
+
+ [...record.active].forEach(bossIndex=>{
   const required=bossTaskRequirements[bossIndex];
 
   if(!required.includes(taskIndex))return;
@@ -1814,8 +1816,34 @@ function updateSisterBossProgress(name,taskIndex){
   if(!record.progress[bossIndex].includes(taskIndex)){
    record.progress[bossIndex].push(taskIndex);
   }
+
+  const completed=record.progress[bossIndex];
+
+  if(required.every(task=>
+   completed.includes(task)
+  )){
+   if(!record.defeated.includes(bossIndex)){
+    record.defeated.push(bossIndex);
+    defeatedNow.push(bossIndex);
+   }
+  }
  });
-} 
+
+ if(defeatedNow.length>0){
+  record.active=record.active.filter(
+   index=>!defeatedNow.includes(index)
+  );
+
+  defeatedNow.forEach(bossIndex=>{
+   showRewardPopup(
+    '🏆 '+name+'击败了 Boss：'+
+    bossNames[bossIndex]+'！'
+   );
+  });
+
+  saveData();
+ }
+}
 function triggerRandomBoss(){
  const record=data.bossChallenges[active];
 
