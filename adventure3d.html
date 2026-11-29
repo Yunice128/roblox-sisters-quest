@@ -1752,6 +1752,13 @@ function triggerRandomBoss(){
  record.encountered.push(bossIndex);
  record.active.push(bossIndex);
 
+ // Create persistent progress for this Boss
+ if(!record.progress){
+  record.progress={};
+ }
+
+ record.progress[bossIndex]=[];
+
  saveData();
 
  hint(
