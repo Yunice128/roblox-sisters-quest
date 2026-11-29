@@ -2285,6 +2285,7 @@ document.getElementById('bossAttackBtn').onclick=()=>{
  const hitBoss=bossFigures[battleBossIndex];
  hitBoss.userData.hitUntil=clock.elapsedTime+0.35;
 hitBoss.userData.flashUntil=clock.elapsedTime+0.35;
+playBossHitSound();
  if(!record.hp)record.hp={};
  record.hp[battleBossIndex]=battleBossHP;
 
