@@ -2038,7 +2038,10 @@ function createBossFigure(index){
  const darkMat=new THREE.MeshStandardMaterial({
   color:0x29243a
  });
-
+group.userData.flashMaterials=[
+ bodyMat,
+ darkMat
+];
  const eyeMat=new THREE.MeshStandardMaterial({
   color:0xffffff,
   emissive:0xffffff,
