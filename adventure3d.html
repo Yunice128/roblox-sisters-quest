@@ -51,7 +51,23 @@ button:disabled{opacity:.45}
 #startcard h1{color:#ffe28a;font-size:25px}
 #startcard p{line-height:1.7;font-size:14px}
 .panel{position:fixed;inset:0;z-index:30;background:#090615c9;display:none;align-items:center;justify-content:center;padding:12px}
-.panel-card{width:min(540px,96vw);max-height:88vh;overflow:auto;background:#392858;border:2px solid #c7a4f3;border-radius:20px;padding:18px;box-shadow:0 12px 40px #0008}
+#bossBattlePanel{
+ position:fixed;
+ inset:auto 0 10px 0;
+ z-index:30;
+ background:transparent;
+ padding:6px;
+ align-items:flex-end;
+ justify-content:center;
+ pointer-events:none;
+}
+
+#bossBattlePanel .panel-card{
+ width:min(540px,96vw);
+ max-height:42vh;
+ pointer-events:auto;
+}
+ .panel-card{width:min(540px,96vw);max-height:88vh;overflow:auto;background:#392858;border:2px solid #c7a4f3;border-radius:20px;padding:18px;box-shadow:0 12px 40px #0008}
 .panel-card h2{margin:0 0 12px;color:#ffe28a}
 .panel-card p{font-size:13px;line-height:1.6}
 .panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
