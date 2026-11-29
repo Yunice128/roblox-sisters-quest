@@ -1660,13 +1660,19 @@ for(let i=0;i<50;i++){
 
  scene.add(group);
 
- if(data.progressNodes.includes(i)){
-  group.visible=false;
- }
+ group.visible=
+ data.explorationUnlocked[active]&&
+ !data.progressNodesBySister[active].includes(i);
 
  progressObjects.push({id:i,group});
 }
-
+function updateProgressNodeVisibility(){
+ progressObjects.forEach(node=>{
+  node.group.visible=
+   data.explorationUnlocked[active]&&
+   !data.progressNodesBySister[active].includes(node.id);
+ });
+}
 function collectProgressNode(node){
  if(data.progressNodes.includes(node.id))return;
 
@@ -1777,6 +1783,7 @@ document.getElementById('interact').onclick=()=>{
 document.getElementById('switch').onclick=()=>{
  [leader,follower]=[follower,leader];
  active=active==='姐姐'?'妹妹':'姐姐';
+ updateProgressNodeVisibility();
  if(document.getElementById('taskPanel').style.display==='flex'){
  renderFamilyTasks();
 }
