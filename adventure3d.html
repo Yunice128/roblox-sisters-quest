@@ -1555,6 +1555,31 @@ function renderCollection(){
   '<div class="collection-row"><b>💎 今日隐藏宝石：'+gemsCollected+'/4</b></div>'+
   '<div class="collection-row"><b>今日收集进度：'+
   data.dailyCollection.collectedItems.length+'/8</b><br>每天重新探索，可再次获得奖励。</div>';
+// Boss trophies collection
+['姐姐','妹妹'].forEach(name=>{
+
+ const record=data.bossChallenges[name];
+ const trophies=record.collectibles||[];
+
+ const title=document.createElement('h3');
+ title.textContent='🏆 '+name+'的 Boss 收藏品';
+ document.getElementById('collectionContent').appendChild(title);
+
+ if(trophies.length===0){
+  const empty=document.createElement('p');
+  empty.textContent='还没有获得 Boss 收藏品';
+  document.getElementById('collectionContent').appendChild(empty);
+ }
+
+ trophies.forEach(itemId=>{
+  const bossIndex=Number(itemId.replace('boss_trophy_',''));
+
+  const item=document.createElement('div');
+  item.className='collection-row';
+  item.textContent='🏆 '+bossNames[bossIndex]+' 专属纪念品';
+  document.getElementById('collectionContent').appendChild(item);
+ });
+});
 }
 
 document.getElementById('collectionBtn')?.addEventListener('click',()=>{
