@@ -2081,17 +2081,31 @@ const bossFigures=bossNames.map((name,index)=>{
  return figure;
 });
 let currentBossIndex=null;
- // Restore active Boss after reloading the game
-const savedBossIndex=data.bossChallenges[active].active[0];
+ // Restore and display all active Bosses
+function syncBossFigures(name=active){
+ const activeBosses=data.bossChallenges[name].active;
 
-if(Number.isInteger(savedBossIndex)&&bossFigures[savedBossIndex]){
- currentBossIndex=savedBossIndex;
+ currentBossIndex=activeBosses.length
+  ?activeBosses[0]
+  :null;
 
  bossFigures.forEach((figure,index)=>{
-  figure.visible=index===savedBossIndex;
-  figure.position.set(0,0,0);
+  const slot=activeBosses.indexOf(index);
+
+  figure.visible=slot!==-1;
+
+  if(slot!==-1){
+   const angle=slot*Math.PI*2/Math.max(activeBosses.length,1);
+   figure.position.set(
+    Math.cos(angle)*2.6,
+    0,
+    Math.sin(angle)*2.6
+   );
+  }
  });
 }
+
+syncBossFigures();
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
