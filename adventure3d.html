@@ -1927,7 +1927,15 @@ function triggerRandomBoss(){
 
  record.progress[bossIndex]=[];
 
- saveData();
+// Show the triggered Boss in the Arena
+currentBossIndex=bossIndex;
+
+bossFigures.forEach((figure,index)=>{
+ figure.visible=index===bossIndex;
+ figure.position.set(0,0,0);
+});
+
+saveData();
 
  hint(
   '⚠️ '+active+'触发了 Boss：'+
@@ -2072,7 +2080,7 @@ const bossFigures=bossNames.map((name,index)=>{
  bossArena.add(figure);
  return figure;
 });
-
+let currentBossIndex=null;
 // ===== CHEST REWARD =====
 let opened=!!data.chestClaimed;
 
