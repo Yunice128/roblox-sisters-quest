@@ -347,21 +347,27 @@ buildings.forEach(b=>{
   doorHalf,2.65,.12,
   mat(0x70452e),
   doorHalf/2,1.325,0
- );
+const buildingDoors=[];
+const buildingRoofs=[];
 
- const rightHinge=new THREE.Group();
- rightHinge.position.set(doorHalf,0,0);
- doorGroup.add(rightHinge);
+buildings.forEach(b=>{
+ const isPetCenter=b.label==='PET CENTER';
 
+ // Open-air floor
  box(
-  rightHinge,
-  doorHalf,2.65,.12,
-  mat(0x70452e),
-  -doorHalf/2,1.325,0
+  habitCity,
+  5.2,.12,5.2,
+  mat(isPetCenter?0xd9ccff:0xe8d9bd),
+  b.x,-.11,b.z
  );
 
- buildingDoors.push({
-  group:doorGroup,
+ // Floating area sign
+ const canvas=document.createElement('canvas');
+ canvas.width=768;
+ canvas.height=192;
+
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle=isPetCenter?'#514080':'#a45b35';
 const buildingDoors=[];
 const buildingRoofs=[];
 
