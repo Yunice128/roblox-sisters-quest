@@ -774,6 +774,24 @@ if(!Array.isArray(data.familyTaskRewards.姐姐)){
 if(!Array.isArray(data.familyTaskRewards.妹妹)){
  data.familyTaskRewards.妹妹=[];
 }
+// Family task streak records
+if(!data.familyTaskStreaks){
+ data.familyTaskStreaks={
+  姐姐:{days:0,lastDate:'',claimed:[]},
+  妹妹:{days:0,lastDate:'',claimed:[]}
+ };
+}
+
+['姐姐','妹妹'].forEach(name=>{
+ if(!data.familyTaskStreaks[name]){
+  data.familyTaskStreaks[name]={
+   days:0,lastDate:'',claimed:[]
+  };
+ }
+ if(!Array.isArray(data.familyTaskStreaks[name].claimed)){
+  data.familyTaskStreaks[name].claimed=[];
+ }
+}); 
 // Daily collection progress
 const todayKey=kualaLumpurDate();
 if(!data.dailyCollection||data.dailyCollection.date!==todayKey){
