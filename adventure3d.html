@@ -2298,6 +2298,15 @@ function animate(){
 
  const dt=Math.min(clock.getDelta(),.04);
  const t=clock.elapsedTime;
+ // ===== BOSS IDLE ANIMATION =====
+if(currentBossIndex!==null){
+ const boss=bossFigures[currentBossIndex];
+
+ if(boss&&boss.visible){
+  boss.position.y=.08+Math.sin(t*2)*.12;
+  boss.rotation.y=Math.sin(t*.8)*.18;
+ }
+}
  const p=leader.group;
 
  const forward=new THREE.Vector3(
