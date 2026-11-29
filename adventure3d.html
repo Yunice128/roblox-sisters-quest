@@ -155,7 +155,29 @@ button:disabled{opacity:.45}
   </div>
  </div>
 </div>
+<div class="panel" id="bossBattlePanel">
+ <div class="panel-card">
+  <h2 id="bossBattleTitle">⚔️ Boss 战斗</h2>
+  <p id="bossBattleInfo">准备迎战！</p>
 
+  <div style="background:#211a3d;border-radius:12px;padding:10px;margin:12px 0">
+   <div style="display:flex;justify-content:space-between">
+    <strong>Boss HP</strong>
+    <strong id="bossHPText">100 / 100</strong>
+   </div>
+   <div class="progress-bg" style="height:16px">
+    <div class="progress-fill" id="bossHPBar" style="width:100%;background:#ff626e"></div>
+   </div>
+  </div>
+
+  <div id="bossBattleMessage">等待进入战斗……</div>
+
+  <div class="panel-actions">
+   <button id="bossAttackBtn">⚔️ 攻击</button>
+   <button class="close-btn" id="bossBattleClose">暂时离开</button>
+  </div>
+ </div>
+</div>
 <div id="reward">
  <div class="panel-card">
   <h2>🎉 宝箱奖励</h2>
