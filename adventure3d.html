@@ -2031,6 +2031,9 @@ function updateSisterBossProgress(name,taskIndex){
  if(name===active && defeatedNow.includes(battleBossIndex)){
   document.getElementById('bossBattleMessage').textContent=
    '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！';
+ document.getElementById('bossBattleMessage').classList.remove('boss-victory');
+void document.getElementById('bossBattleMessage').offsetWidth;
+document.getElementById('bossBattleMessage').classList.add('boss-victory'); 
  }
 
  if(!Array.isArray(record.collectibles)){
