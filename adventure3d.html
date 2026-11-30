@@ -2732,6 +2732,9 @@ message.classList.add('boss-task-warning');
   }
 
   syncBossFigures(active);
+  if(record.active.length>0){
+ switchToNextActiveBoss(battleBossIndex);
+}
   saveData();
  }
 
