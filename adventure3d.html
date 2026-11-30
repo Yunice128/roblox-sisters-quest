@@ -2366,6 +2366,9 @@ playBossHitSound();
   const progress=record.progress[battleBossIndex]||[];
 
   if(required.every(task=>progress.includes(task))){
+  const figure=bossFigures[battleBossIndex];
+figure.userData.defeatAnimation=true;
+figure.userData.defeatStarted=clock.elapsedTime;
    record.defeated.push(battleBossIndex);
 
    record.active=record.active.filter(
