@@ -2298,7 +2298,7 @@ document.getElementById('bossBattleSelect').onchange=()=>{
  );
 
  if(!record.active.includes(selectedIndex))return;
-
+document.getElementById('bossDamageText').style.display='none';
  battleBossIndex=selectedIndex;
 
  if(!record.hp)record.hp={};
