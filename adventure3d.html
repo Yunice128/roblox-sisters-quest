@@ -2241,6 +2241,8 @@ function renderBossBattle(){
   (battleBossHP/BOSS_MAX_HP*100)+'%';
  document.getElementById('bossAttackBtn').disabled=
   battleBossHP<=0;
+ document.getElementById('bossAttackBtn').textContent=
+  battleBossHP<=0?'等待完成任务':'⚔️ 攻击';
 }
  
 function openBossBattle(){
