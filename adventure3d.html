@@ -2031,7 +2031,10 @@ function updateSisterBossProgress(name,taskIndex){
   const completed=record.progress[battleBossIndex]||[];
 
   document.getElementById('bossBattleMessage').textContent=
-   '指定任务进度：'+completed.length+'/'+required.length;
+ '指定任务进度：'+completed.length+'/'+required.length+'\n'+
+ required.map(task=>
+  (completed.includes(task)?'✅ ':'⬜ ')+familyTasks[task][0]
+ ).join('\n');
  }
  if(defeatedNow.length>0){
 
