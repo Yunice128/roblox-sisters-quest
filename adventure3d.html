@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+，<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -2341,8 +2341,15 @@ function openBossBattle(){
 
  renderBossBattle();
 
- document.getElementById('bossBattleMessage').textContent=
-  '战斗开始！点击攻击削减 Boss HP！';
+ const required=bossTaskRequirements[battleBossIndex];
+const progress=record.progress[battleBossIndex]||[];
+const completed=required.filter(
+ task=>progress.includes(task)
+).length;
+
+document.getElementById('bossBattleMessage').textContent=
+ '战斗开始！点击攻击削减 Boss HP！\n'+
+ '指定任务进度：'+completed+'/'+required.length;
 
  document.getElementById('bossBattlePanel').style.display='flex';
 
