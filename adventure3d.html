@@ -2134,6 +2134,7 @@ group.userData.flashMaterials=[
 
 const bossFigures=bossNames.map((name,index)=>{
  const figure=createBossFigure(index);
+ figure.userData.bossIndex=index;
  bossArena.add(figure);
  return figure;
 });
