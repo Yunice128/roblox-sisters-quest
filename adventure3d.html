@@ -2498,8 +2498,15 @@ playBossHitSound();
 
  renderBossBattle();
 
- document.getElementById('bossBattleMessage').textContent=
-  '⚔️ '+active+' 发动攻击！Boss 受到 10 点伤害！';
+ const required=bossTaskRequirements[battleBossIndex];
+const progress=record.progress[battleBossIndex]||[];
+const completed=required.filter(
+ task=>progress.includes(task)
+).length;
+
+document.getElementById('bossBattleMessage').textContent=
+ '⚔️ '+active+' 发动攻击！Boss 受到 10 点伤害！\n'+
+ '指定任务进度：'+completed+'/'+required.length;
 
  saveData();
 
