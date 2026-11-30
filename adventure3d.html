@@ -2634,9 +2634,22 @@ document.getElementById('bossBattleMessage').classList.add('boss-victory');
     task=>!progress.includes(task)
    );
 
-   document.getElementById('bossBattleMessage').textContent=
-    '💥 Boss HP 已归零！还差以下任务：\n'+
-    missingTasks.map(task=>'• '+familyTasks[task][0]).join('\n');
+   const message=document.getElementById('bossBattleMessage');
+message.innerHTML=
+ '💥 Boss HP 已归零！完成以下任务才能获胜：<br>'+
+ '指定任务进度：'+completed+'/'+required.length+'<br>'+
+ required.map(task=>
+  '<span class="'+
+  (progress.includes(task)?'boss-task-done':'boss-task-pending')+
+  '">'+
+  (progress.includes(task)?'✅ ':'⬜ ')+
+  familyTasks[task][0]+
+  '</span>'
+ ).join('');
+
+message.classList.remove('boss-task-warning');
+void message.offsetWidth;
+message.classList.add('boss-task-warning');
   const message=document.getElementById('bossBattleMessage');
 message.classList.remove('boss-task-warning');
 void message.offsetWidth;
