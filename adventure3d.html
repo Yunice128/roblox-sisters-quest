@@ -2402,7 +2402,8 @@ function renderBossBattle(){
  select.value=String(nextBoss);
 
  renderBossBattle();
-
+const damageText=document.getElementById('bossDamageText');
+damageText.style.display='none';
  const required=bossTaskRequirements[nextBoss];
  const progress=record.progress[nextBoss]||[];
  const completed=required.filter(
