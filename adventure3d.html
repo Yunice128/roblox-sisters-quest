@@ -1232,8 +1232,8 @@ function openFamilyTasks(){
 }
 document.getElementById('closeTasks').onclick=()=>{
  document.getElementById('taskPanel').style.display='none';
+ selectedBossTaskIndex=null;
 };
-
 // ===== CROWNS AND WARDROBES =====
 function createCrown(index){
  const group=new THREE.Group();
