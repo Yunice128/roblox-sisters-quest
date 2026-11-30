@@ -2391,10 +2391,20 @@ const progress=record.progress[battleBossIndex]||[];
 const completed=required.filter(
  task=>progress.includes(task)
 ).length;
-document.getElementById('bossBattleMessage').classList.remove('boss-task-warning');
-document.getElementById('bossBattleMessage').textContent=
- '战斗开始！点击攻击削减 Boss HP！\n'+
- '指定任务进度：'+completed+'/'+required.length;
+const message=document.getElementById('bossBattleMessage');
+message.classList.remove('boss-task-warning');
+
+message.innerHTML=
+ '⚔️ 战斗开始！点击攻击削减 Boss HP！<br>'+
+ '指定任务进度：'+completed+'/'+required.length+'<br>'+
+ required.map(task=>
+  '<span class="'+
+  (progress.includes(task)?'boss-task-done':'boss-task-pending')+
+  '">'+
+  (progress.includes(task)?'✅ ':'⬜ ')+
+  familyTasks[task][0]+
+  '</span>'
+ ).join('');
 
  document.getElementById('bossBattlePanel').style.display='flex';
 
