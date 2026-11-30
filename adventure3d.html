@@ -2541,6 +2541,7 @@ document.getElementById('interact').onclick=()=>{
 document.getElementById('switch').onclick=()=>{
  [leader,follower]=[follower,leader];
  active=active==='姐姐'?'妹妹':'姐姐';
+ document.getElementById('bossDamageText').style.display='none';
  syncBossFigures();
  updateProgressNodeVisibility();
  if(document.getElementById('taskPanel').style.display==='flex'){
