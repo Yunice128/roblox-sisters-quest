@@ -951,6 +951,18 @@ function renderFamilyTasks(){
   title.textContent=name+' · 任务 XP：'+data.taskXP[name];
   title.style.color=name==='姐姐'?'#ff9bcf':'#a9adff';
   section.appendChild(title);
+    if(recentBossVictory&&recentBossVictory.name===name){
+   const victory=document.createElement('div');
+   victory.textContent=
+    '🏆 胜利！'+bossNames[recentBossVictory.bossIndex]+' 已被击败！';
+   victory.style.background='#385d43';
+   victory.style.color='#ffffff';
+   victory.style.padding='12px';
+   victory.style.margin='10px 0';
+   victory.style.borderRadius='10px';
+   victory.style.fontWeight='bold';
+   section.appendChild(victory);
+  }
   if(selectedBossTaskIndex!==null){
    const bossIndex=selectedBossTaskIndex;
    const required=bossTaskRequirements[bossIndex];
