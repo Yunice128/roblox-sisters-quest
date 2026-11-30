@@ -2121,7 +2121,13 @@ function updateSisterBossProgress(name,taskIndex){
    '🎁 获得专属 Boss 收藏品！'
   );
  });
-
+ if(
+  name===active &&
+  defeatedNow.includes(battleBossIndex) &&
+  record.active.length>0
+ ){
+  switchToNextActiveBoss(battleBossIndex);
+ }
  stats();
  saveData();
 }
