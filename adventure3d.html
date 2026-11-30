@@ -1975,7 +1975,10 @@ function updateSisterBossProgress(name,taskIndex){
  }
 
  defeatedNow.forEach(bossIndex=>{
-
+  recentBossVictory={
+   name:name,
+   bossIndex:bossIndex
+  };
   // Boss victory rewards
   data.characterCoins[name]+=50;
   data.gems+=3;
