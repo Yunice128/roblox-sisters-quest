@@ -2630,11 +2630,8 @@ void document.getElementById('bossBattleMessage').offsetWidth;
 document.getElementById('bossBattleMessage').classList.add('boss-victory');
    stats();
     }else{
-   const missingTasks=required.filter(
-    task=>!progress.includes(task)
-   );
-
    const message=document.getElementById('bossBattleMessage');
+
 message.innerHTML=
  '💥 Boss HP 已归零！完成以下任务才能获胜：<br>'+
  '指定任务进度：'+completed+'/'+required.length+'<br>'+
@@ -2647,10 +2644,6 @@ message.innerHTML=
   '</span>'
  ).join('');
 
-message.classList.remove('boss-task-warning');
-void message.offsetWidth;
-message.classList.add('boss-task-warning');
-  const message=document.getElementById('bossBattleMessage');
 message.classList.remove('boss-task-warning');
 void message.offsetWidth;
 message.classList.add('boss-task-warning');
