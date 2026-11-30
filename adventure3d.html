@@ -1203,6 +1203,10 @@ function openFamilyTasks(){
  renderFamilyTasks();
  document.getElementById('taskPanel').style.display='flex';
 }
+ function openBossTaskPanel(index){
+ selectedBossTaskIndex=index;
+ openFamilyTasks();
+}
 document.getElementById('closeTasks').onclick=()=>{
  document.getElementById('taskPanel').style.display='none';
 };
