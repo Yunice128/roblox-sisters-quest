@@ -2560,12 +2560,33 @@ renderer.domElement.onpointerup=e=>{
   );
 
   const raycaster=new THREE.Raycaster();
-  raycaster.setFromCamera(pointer,camera);
-  const hit=raycaster.intersectObjects(petMeshes,false)[0];
+raycaster.setFromCamera(pointer,camera);
 
-  if(hit&&Number.isInteger(hit.object.userData.petIndex)){
-   openPetPanel(hit.object.userData.petIndex);
+// Check Boss click
+const bossHit=raycaster.intersectObjects(bossFigures,true)[0];
+
+if(bossHit){
+ let target=bossHit.object;
+
+ while(target&&!Number.isInteger(target.userData.bossIndex)){
+  target=target.parent;
+ }
+
+ if(target){
+  const index=target.userData.bossIndex;
+
+  if(data.bossChallenges[active].active.includes(index)){
+   openBossTaskPanel(index);
   }
+ }
+}else{
+ // Check Pet click
+ const hit=raycaster.intersectObjects(petMeshes,false)[0];
+
+ if(hit&&Number.isInteger(hit.object.userData.petIndex)){
+  openPetPanel(hit.object.userData.petIndex);
+ }
+}
  }
  lp=null;
 };
