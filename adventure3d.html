@@ -2588,6 +2588,10 @@ document.getElementById('bossBattleMessage').classList.add('boss-victory');
    document.getElementById('bossBattleMessage').textContent=
     '💥 Boss HP 已归零！还差以下任务：\n'+
     missingTasks.map(task=>'• '+familyTasks[task][0]).join('\n');
+  const message=document.getElementById('bossBattleMessage');
+message.classList.remove('boss-task-warning');
+void message.offsetWidth;
+message.classList.add('boss-task-warning');
   }
 
   syncBossFigures(active);
