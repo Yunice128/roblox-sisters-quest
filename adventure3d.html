@@ -2522,7 +2522,9 @@ figure.userData.defeatStarted=clock.elapsedTime;
 
    document.getElementById('bossBattleMessage').textContent=
     '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！';
-
+document.getElementById('bossBattleMessage').classList.remove('boss-victory');
+void document.getElementById('bossBattleMessage').offsetWidth;
+document.getElementById('bossBattleMessage').classList.add('boss-victory');
    stats();
   }else{
    document.getElementById('bossBattleMessage').textContent=
