@@ -2411,7 +2411,9 @@ if(battleBossHP<=0)return;
 if(!record.active.includes(battleBossIndex))return;
 
  battleBossHP=Math.max(0,battleBossHP-10);
-
+const damageText=document.getElementById('bossDamageText');
+damageText.textContent='-10 HP';
+damageText.style.display='block';
  const hitBoss=bossFigures[battleBossIndex];
  hitBoss.userData.hitUntil=clock.elapsedTime+0.35;
 hitBoss.userData.flashUntil=clock.elapsedTime+0.35;
