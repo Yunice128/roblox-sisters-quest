@@ -951,7 +951,30 @@ function renderFamilyTasks(){
   title.textContent=name+' · 任务 XP：'+data.taskXP[name];
   title.style.color=name==='姐姐'?'#ff9bcf':'#a9adff';
   section.appendChild(title);
+  if(selectedBossTaskIndex!==null){
+   const bossIndex=selectedBossTaskIndex;
+   const required=bossTaskRequirements[bossIndex];
+   const progress=data.bossChallenges[name].progress||{};
+   const completed=progress[bossIndex]||[];
 
+   const bossTitle=document.createElement('h3');
+   bossTitle.textContent='⚔️ '+bossNames[bossIndex]+' · 指定任务';
+   bossTitle.style.color='#ffd36a';
+   section.appendChild(bossTitle);
+
+   required.forEach(taskIndex=>{
+    const task=familyTasks[taskIndex];
+    const item=document.createElement('p');
+    const isDone=completed.includes(taskIndex);
+
+    item.textContent=
+     (isDone?'✓ ':'○ ')+task[0]+
+     (isDone?'（已完成）':'（待完成）');
+
+    item.style.color=isDone?'#8ee6a1':'#ffffff';
+    section.appendChild(item);
+   });
+  }
   const bar=document.createElement('div');
   bar.className='progress-bg';
   const fill=document.createElement('div');
