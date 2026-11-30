@@ -2365,7 +2365,64 @@ function renderBossBattle(){
  document.getElementById('bossAttackBtn').textContent=
   battleBossHP<=0?'等待完成任务':'⚔️ 攻击';
 }
- 
+ function switchToNextActiveBoss(defeatedBossIndex){
+
+ const record=data.bossChallenges[active];
+
+ if(!record.active.length)return;
+
+ const nextBoss=record.active[0];
+
+ battleBossIndex=nextBoss;
+
+ if(!record.hp)record.hp={};
+
+ if(typeof record.hp[nextBoss]!=='number'){
+  record.hp[nextBoss]=BOSS_MAX_HP;
+ }
+
+ battleBossHP=record.hp[nextBoss];
+
+ const select=document.getElementById('bossBattleSelect');
+ select.innerHTML='';
+
+ record.active.forEach(index=>{
+  const option=document.createElement('option');
+  option.value=String(index);
+  option.textContent=bossNames[index];
+  select.appendChild(option);
+ });
+
+ select.value=String(nextBoss);
+
+ renderBossBattle();
+
+ const required=bossTaskRequirements[nextBoss];
+ const progress=record.progress[nextBoss]||[];
+ const completed=required.filter(
+  task=>progress.includes(task)
+ ).length;
+
+ const message=document.getElementById('bossBattleMessage');
+
+ message.classList.remove('boss-task-warning');
+ message.classList.remove('boss-victory');
+
+ message.innerHTML=
+  '🏆 '+bossNames[defeatedBossIndex]+' 已被击败！<br>'+
+  '⚔️ 自动切换下一只：'+bossNames[nextBoss]+'<br>'+
+  '指定任务进度：'+completed+'/'+required.length+'<br>'+
+  required.map(task=>
+   '<span class="'+
+   (progress.includes(task)?'boss-task-done':'boss-task-pending')+
+   '">'+
+   (progress.includes(task)?'✅ ':'⬜ ')+
+   familyTasks[task][0]+
+   '</span>'
+  ).join('');
+
+ saveData();
+}
 function openBossBattle(){
  const record=data.bossChallenges[active];
 
