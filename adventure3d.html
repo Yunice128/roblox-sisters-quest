@@ -1916,6 +1916,12 @@ function updateSisterBossProgress(name,taskIndex){
 
  if(defeatedNow.length>0){
 
+ defeatedNow.forEach(bossIndex=>{
+  const figure=bossFigures[bossIndex];
+  figure.userData.defeatAnimation=true;
+  figure.userData.defeatStarted=clock.elapsedTime;
+ });
+
  record.active=record.active.filter(
   index=>!defeatedNow.includes(index)
  );
