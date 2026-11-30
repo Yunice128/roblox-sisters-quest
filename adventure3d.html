@@ -2627,34 +2627,63 @@ function animate(){
  const dt=Math.min(clock.getDelta(),.04);
  const t=clock.elapsedTime;
  
-// ===== BOSS IDLE + HIT ANIMATION =====
+// ===== BOSS IDLE + HIT + DEFEAT ANIMATION =====
 bossFigures.forEach((boss,index)=>{
  if(boss.visible){
-  const hitUntil=boss.userData.hitUntil||0;
-  const isHit=t<hitUntil;
 
-  const hitProgress=isHit
-   ?(hitUntil-t)/0.35
-   :0;
+  // Boss defeat animation
+  if(boss.userData.defeatAnimation){
 
-  const shake=isHit?Math.sin(t*65)*0.13*hitProgress:0;
-  const scale=1+(isHit?0.22*hitProgress:0);
+   const progress=Math.min(
+    1,
+    (t-boss.userData.defeatStarted)/1.1
+   );
 
-  boss.position.y=
-   .15+Math.sin(t*2.5+index*1.7)*.3;
+   boss.position.y=.15-.55*progress;
+   boss.rotation.z=-Math.PI/2*progress;
 
-  boss.rotation.y=
- Math.sin(t*1.2+index*1.7)*.3;
+   const scale=1-.25*progress;
+   boss.scale.set(scale,scale,scale);
 
-boss.rotation.z=shake;
+   boss.userData.flashMaterials.forEach(material=>{
+    material.emissive.setHex(0x000000);
+    material.emissiveIntensity=0;
+   });
 
-  boss.scale.set(scale,scale,scale);
-  const isFlashing=t<(boss.userData.flashUntil||0);
+   if(progress>=1){
+    boss.visible=false;
+    boss.userData.defeatAnimation=false;
+   }
 
-boss.userData.flashMaterials.forEach(material=>{
- material.emissive.setHex(isFlashing?0xff0000:0x000000);
- material.emissiveIntensity=isFlashing?1.5:0;
-});
+  }else{
+
+   const hitUntil=boss.userData.hitUntil||0;
+   const isHit=t<hitUntil;
+
+   const hitProgress=isHit
+    ?(hitUntil-t)/0.35
+    :0;
+
+   const shake=isHit?Math.sin(t*65)*0.13*hitProgress:0;
+   const scale=1+(isHit?0.22*hitProgress:0);
+
+   boss.position.y=
+    .15+Math.sin(t*2.5+index*1.7)*.3;
+
+   boss.rotation.y=
+    Math.sin(t*1.2+index*1.7)*.3;
+
+   boss.rotation.z=shake;
+
+   boss.scale.set(scale,scale,scale);
+
+   const isFlashing=t<(boss.userData.flashUntil||0);
+
+   boss.userData.flashMaterials.forEach(material=>{
+    material.emissive.setHex(isFlashing?0xff0000:0x000000);
+    material.emissiveIntensity=isFlashing?1.5:0;
+   });
+  }
  }
 });
 
