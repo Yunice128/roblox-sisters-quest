@@ -120,6 +120,19 @@ button:disabled{opacity:.45}
 #bossHPBar.boss-low{
  animation:bossLowFlash .55s ease-in-out infinite;
 }
+ @keyframes bossVictoryPulse{
+ 0%{transform:scale(.9);opacity:.5}
+ 50%{transform:scale(1.08);opacity:1}
+ 100%{transform:scale(1);opacity:1}
+}
+
+#bossBattleMessage.boss-victory{
+ color:#ffe28a;
+ font-size:17px;
+ font-weight:bold;
+ text-align:center;
+ animation:bossVictoryPulse .6s ease-out 3;
+}
 </style>
 </head>
 <body>
