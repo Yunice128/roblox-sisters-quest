@@ -2138,6 +2138,7 @@ const bossFigures=bossNames.map((name,index)=>{
  return figure;
 });
 let currentBossIndex=null;
+ let selectedBossTaskIndex=null;
  // Restore and display all active Bosses
 function syncBossFigures(name=active){
  const activeBosses=data.bossChallenges[name].active;
