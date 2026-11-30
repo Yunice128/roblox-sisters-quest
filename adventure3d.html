@@ -839,7 +839,21 @@ if(!data.characterCoins){
 }
 if(!Number.isFinite(data.characterCoins.姐姐))data.characterCoins.姐姐=0;
 if(!Number.isFinite(data.characterCoins.妹妹))data.characterCoins.妹妹=0;
+// Independent HP for each sister
+const SISTER_MAX_HP=100;
 
+if(!data.sisterHP)data.sisterHP={};
+
+['姐姐','妹妹'].forEach(name=>{
+ if(!Number.isFinite(data.sisterHP[name])){
+  data.sisterHP[name]=SISTER_MAX_HP;
+ }else{
+  data.sisterHP[name]=Math.max(
+   0,
+   Math.min(SISTER_MAX_HP,data.sisterHP[name])
+  );
+ }
+});
 // Independent wardrobes
 if(!data.wardrobes)data.wardrobes={};
 if(!data.wardrobes.姐姐)data.wardrobes.姐姐={owned:[],equipped:{}};
