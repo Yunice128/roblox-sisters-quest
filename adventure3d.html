@@ -2149,7 +2149,8 @@ function syncBossFigures(name=active){
  bossFigures.forEach((figure,index)=>{
   const slot=activeBosses.indexOf(index);
 
-  figure.visible=slot!==-1;
+  figure.visible=
+  slot!==-1 || figure.userData.defeatAnimation===true;
 
   if(slot!==-1){
    const angle=slot*Math.PI*2/Math.max(activeBosses.length,1);
