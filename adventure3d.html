@@ -2436,10 +2436,20 @@ const progress=record.progress[battleBossIndex]||[];
 const completed=required.filter(
  task=>progress.includes(task)
 ).length;
-document.getElementById('bossBattleMessage').classList.remove('boss-task-warning');
-document.getElementById('bossBattleMessage').textContent=
- '已切换挑战目标：'+bossNames[battleBossIndex]+'\n'+
- '指定任务进度：'+completed+'/'+required.length;
+const message=document.getElementById('bossBattleMessage');
+message.classList.remove('boss-task-warning');
+
+message.innerHTML=
+ '⚔️ 已切换挑战目标：'+bossNames[battleBossIndex]+'<br>'+
+ '指定任务进度：'+completed+'/'+required.length+'<br>'+
+ required.map(task=>
+  '<span class="'+
+  (progress.includes(task)?'boss-task-done':'boss-task-pending')+
+  '">'+
+  (progress.includes(task)?'✅ ':'⬜ ')+
+  familyTasks[task][0]+
+  '</span>'
+ ).join('');
 
  saveData();
 };
