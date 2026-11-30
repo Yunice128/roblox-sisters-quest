@@ -2665,7 +2665,20 @@ document.getElementById('interact').onclick=()=>{
 document.getElementById('switch').onclick=()=>{
  [leader,follower]=[follower,leader];
  active=active==='姐姐'?'妹妹':'姐姐';
- document.getElementById('bossDamageText').style.display='none';
+
+const battlePanel=document.getElementById('bossBattlePanel');
+
+if(battlePanel.style.display==='flex'){
+ const record=data.bossChallenges[active];
+
+ if(record.active.length>0){
+  openBossBattle();
+ }else{
+  battlePanel.style.display='none';
+ }
+}
+
+document.getElementById('bossDamageText').style.display='none';
  syncBossFigures();
  updateProgressNodeVisibility();
  if(document.getElementById('taskPanel').style.display==='flex'){
