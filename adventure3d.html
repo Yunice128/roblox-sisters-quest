@@ -2330,8 +2330,11 @@ document.getElementById('bossAttackBtn').onclick=()=>{
  if(battleBossIndex===null)return;
 
  const record=data.bossChallenges[active];
+if((record.defeated||[]).includes(battleBossIndex))return;
 
- if(!record.active.includes(battleBossIndex))return;
+if(battleBossHP<=0)return;
+
+if(!record.active.includes(battleBossIndex))return;
 
  battleBossHP=Math.max(0,battleBossHP-10);
 
