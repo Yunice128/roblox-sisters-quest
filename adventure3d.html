@@ -2271,6 +2271,10 @@ function renderBossBattle(){
   battleBossHP>50?'#42d67a':
   battleBossHP>20?'#ffb347':
   '#ff3030';
+ document.getElementById('bossHPBar').classList.toggle(
+ 'boss-low',
+ battleBossHP>0 && battleBossHP<=20
+);
  document.getElementById('bossAttackBtn').disabled=
   battleBossHP<=0;
  document.getElementById('bossAttackBtn').textContent=
