@@ -2264,6 +2264,10 @@ function renderBossBattle(){
 
  document.getElementById('bossHPBar').style.width=
   (battleBossHP/BOSS_MAX_HP*100)+'%';
+ document.getElementById('bossHPBar').style.background=
+  battleBossHP>50?'#42d67a':
+  battleBossHP>20?'#ffb347':
+  '#ff3030';
  document.getElementById('bossAttackBtn').disabled=
   battleBossHP<=0;
  document.getElementById('bossAttackBtn').textContent=
