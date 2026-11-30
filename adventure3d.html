@@ -2051,11 +2051,16 @@ function updateSisterBossProgress(name,taskIndex){
   const required=bossTaskRequirements[battleBossIndex];
   const completed=record.progress[battleBossIndex]||[];
 
-  document.getElementById('bossBattleMessage').textContent=
- '指定任务进度：'+completed.length+'/'+required.length+'\n'+
+  document.getElementById('bossBattleMessage').innerHTML=
+ '指定任务进度：'+completed.length+'/'+required.length+'<br>'+
  required.map(task=>
-  (completed.includes(task)?'✅ ':'⬜ ')+familyTasks[task][0]
- ).join('\n');
+  '<span class="'+
+  (completed.includes(task)?'boss-task-done':'boss-task-pending')+
+  '">'+
+  (completed.includes(task)?'✅ ':'⬜ ')+
+  familyTasks[task][0]+
+  '</span>'
+ ).join('');
  }
  if(defeatedNow.length>0){
 
