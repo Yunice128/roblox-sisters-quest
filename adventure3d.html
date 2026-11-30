@@ -2234,7 +2234,7 @@ const BOSS_MAX_HP=100;
 
 function renderBossBattle(){
  if(battleBossIndex===null)return;
-
+document.getElementById('bossDamageText').style.display='none';
  document.getElementById('bossBattleTitle').textContent=
   '⚔️ '+bossNames[battleBossIndex];
 
