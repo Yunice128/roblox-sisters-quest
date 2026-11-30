@@ -109,6 +109,14 @@ button:disabled{opacity:.45}
 }
 
 #bossDamageText.damage-pop{
+ @keyframes bossLowFlash{
+ 0%,100%{opacity:1}
+ 50%{opacity:.25}
+}
+
+#bossHPBar.boss-low{
+ animation:bossLowFlash .55s ease-in-out infinite;
+}
  animation:bossDamageFloat .7s ease-out forwards;
 }
 </style>
