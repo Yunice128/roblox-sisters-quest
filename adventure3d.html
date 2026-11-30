@@ -2239,6 +2239,8 @@ function renderBossBattle(){
 
  document.getElementById('bossHPBar').style.width=
   (battleBossHP/BOSS_MAX_HP*100)+'%';
+ document.getElementById('bossAttackBtn').disabled=
+  battleBossHP<=0;
 }
  
 function openBossBattle(){
