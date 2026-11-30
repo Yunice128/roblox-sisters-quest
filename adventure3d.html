@@ -137,6 +137,17 @@ button:disabled{opacity:.45}
  white-space:pre-line;
  line-height:1.6;
 }
+ @keyframes bossTaskWarning{
+ 0%{transform:scale(1);opacity:.6}
+ 50%{transform:scale(1.06);opacity:1}
+ 100%{transform:scale(1);opacity:1}
+}
+
+#bossBattleMessage.boss-task-warning{
+ color:#ff7777;
+ font-weight:bold;
+ animation:bossTaskWarning .7s ease-in-out 3;
+}
 </style>
 </head>
 <body>
