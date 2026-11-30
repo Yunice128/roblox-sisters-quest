@@ -2077,13 +2077,24 @@ function updateSisterBossProgress(name,taskIndex){
  syncBossFigures(name);
 
  if(name===active && defeatedNow.includes(battleBossIndex)){
-  document.getElementById('bossBattleMessage').textContent=
-   '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！';
- document.getElementById('bossBattleMessage').classList.remove('boss-task-warning');
-  document.getElementById('bossBattleMessage').classList.remove('boss-victory');
-void document.getElementById('bossBattleMessage').offsetWidth;
-document.getElementById('bossBattleMessage').classList.add('boss-victory'); 
- }
+  const required=bossTaskRequirements[battleBossIndex];
+  const progress=record.progress[battleBossIndex]||[];
+  const message=document.getElementById('bossBattleMessage');
+
+  message.innerHTML=
+   '🏆 胜利！'+bossNames[battleBossIndex]+' 已被击败！奖励已发放！<br>'+
+   '指定任务全部完成：'+required.length+'/'+required.length+'<br>'+
+   required.map(task=>
+    '<span class="boss-task-done">✅ '+
+    familyTasks[task][0]+
+    '</span>'
+   ).join('');
+
+  message.classList.remove('boss-task-warning');
+  message.classList.remove('boss-victory');
+  void message.offsetWidth;
+  message.classList.add('boss-victory');
+}
 
  if(!Array.isArray(record.collectibles)){
   record.collectibles=[];
