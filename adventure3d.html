@@ -988,7 +988,17 @@ function renderFamilyTasks(){
   percent.textContent=(done.length/17*100).toFixed(1)+'% 完成';
   section.appendChild(percent);
 
-  familyTasks.forEach((task,index)=>{
+  const taskOrder=selectedBossTaskIndex!==null
+ ?[
+  ...bossTaskRequirements[selectedBossTaskIndex],
+  ...familyTasks.map((task,index)=>index).filter(
+   index=>!bossTaskRequirements[selectedBossTaskIndex].includes(index)
+  )
+ ]
+ :familyTasks.map((task,index)=>index);
+
+taskOrder.forEach(index=>{
+ const task=familyTasks[index];
    const row=document.createElement('div');
    row.className='task-row';
    const info=document.createElement('div');
