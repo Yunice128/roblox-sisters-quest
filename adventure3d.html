@@ -2378,7 +2378,22 @@ function renderBossBattle(){
 
  document.getElementById('bossBattleInfo').textContent=
   active+' 正在挑战 '+bossNames[battleBossIndex];
+ // Update active sister HP
+ const sisterHP=data.sisterHP[active];
 
+ document.getElementById('sisterHPName').textContent=
+  active+' HP';
+
+ document.getElementById('sisterHPText').textContent=
+  sisterHP+' / '+SISTER_MAX_HP;
+
+ document.getElementById('sisterHPBar').style.width=
+  (sisterHP/SISTER_MAX_HP*100)+'%';
+
+ document.getElementById('sisterHPBar').style.background=
+  sisterHP>50?'#42d67a':
+  sisterHP>20?'#ffb347':
+  '#ff3030';
  document.getElementById('bossHPText').textContent=
   battleBossHP+' / '+BOSS_MAX_HP;
 
