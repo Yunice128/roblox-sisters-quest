@@ -248,7 +248,7 @@ button:disabled{opacity:.45}
  <select id="bossBattleSelect" style="width:100%;padding:12px;border-radius:10px;margin-top:8px">
  </select>
 </div>
-  <div style="background:#211a3d;border-radius:12px;padding:10px;margin:12px 0">
+    <div style="background:#211a3d;border-radius:12px;padding:10px;margin:12px 0">
    <div style="display:flex;justify-content:space-between">
     <strong>Boss HP</strong>
     <strong id="bossHPText">100 / 100</strong>
@@ -257,6 +257,18 @@ button:disabled{opacity:.45}
     <div class="progress-fill" id="bossHPBar" style="width:100%;background:#ff626e"></div>
    </div>
   </div>
+
+  <!-- Sister HP -->
+  <div style="background:#211a3d;border-radius:12px;padding:10px;margin:12px 0">
+   <div style="display:flex;justify-content:space-between">
+    <strong id="sisterHPName">姐姐 HP</strong>
+    <strong id="sisterHPText">100 / 100</strong>
+   </div>
+   <div class="progress-bg" style="height:16px">
+    <div class="progress-fill" id="sisterHPBar" style="width:100%;background:#42d67a"></div>
+   </div>
+  </div>
+
   <div id="bossDamageText" style="
    display:none;
    color:#ff626e;
