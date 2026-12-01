@@ -2685,7 +2685,23 @@ damageText.classList.add('damage-pop');
 hitBoss.userData.flashUntil=clock.elapsedTime+0.35;
 playBossHitSound();
  if(!record.hp)record.hp={};
- record.hp[battleBossIndex]=battleBossHP;
+  record.hp[battleBossIndex]=battleBossHP;
+
+ // Boss counterattack: damage the active sister
+ if(battleBossHP>0){
+  data.sisterHP[active]=Math.max(
+   0,
+   data.sisterHP[active]-10
+  );
+
+  const sisterDamage=document.getElementById('sisterDamageText');
+
+  sisterDamage.textContent='-10 HP';
+  sisterDamage.style.display='block';
+  sisterDamage.classList.remove('damage-pop');
+  void sisterDamage.offsetWidth;
+  sisterDamage.classList.add('damage-pop');
+ }
 
  renderBossBattle();
 
