@@ -3292,7 +3292,25 @@ follower.group.rotation.y=p.rotation.y;
 
  walk(leader,moving,0);
  walk(follower,followMoving,1.2);
+ // Boss victory celebration
+ sisters.forEach(character=>{
+  if(!character.group.userData.victoryAnimation)return;
 
+  const elapsed=
+   t-character.group.userData.victoryStarted;
+
+  if(elapsed<2.2){
+   const wave=Math.sin(elapsed*16)*0.35;
+
+   character.arms[0].rotation.z=1.8+wave;
+   character.arms[1].rotation.z=-1.8-wave;
+
+   character.arms[0].rotation.x=-0.5;
+   character.arms[1].rotation.x=-0.5;
+  }else{
+   character.group.userData.victoryAnimation=false;
+  }
+ });
  
  // Pets follow owners or rest in their own beds
  pets.forEach((pet,i)=>{
