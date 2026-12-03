@@ -3191,7 +3191,23 @@ function animate(){
 
  const dt=Math.min(clock.getDelta(),.04);
  const t=clock.elapsedTime;
- 
+ // ===== UPDATE VICTORY SPARKLES =====
+for(let i=victoryParticles.length-1;i>=0;i--){
+const p=victoryParticles[i];
+p.life-=dt;
+p.mesh.position.addScaledVector(p.velocity,dt);
+p.velocity.y-=3*dt;
+p.mesh.rotation.x+=dt5;
+p.mesh.rotation.y+=dt7;
+p.mesh.material.opacity=Math.max(0,p.life/1.2);
+p.mesh.material.transparent=true;
+if(p.life<=0){
+scene.remove(p.mesh);
+p.mesh.geometry.dispose();
+p.mesh.material.dispose();
+victoryParticles.splice(i,1);
+}
+}
 // ===== BOSS IDLE + HIT + DEFEAT ANIMATION =====
 bossFigures.forEach((boss,index)=>{
  if(boss.visible){
