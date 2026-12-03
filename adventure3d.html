@@ -2058,16 +2058,34 @@ function updateSisterBossProgress(name,taskIndex){
  }
 
  const defeatedNow=[];
- // Restore 20 HP when completing a required Boss task
+  // Restore 20 HP when completing a required Boss task
+ const previousHP=data.sisterHP[name];
+
  const canRecoverHP=record.active.some(bossIndex=>
   bossTaskRequirements[bossIndex].includes(taskIndex)
  );
 
- if(canRecoverHP && data.sisterHP[name]<SISTER_MAX_HP){
+ if(canRecoverHP && previousHP<SISTER_MAX_HP){
   data.sisterHP[name]=Math.min(
    SISTER_MAX_HP,
-   data.sisterHP[name]+20
+   previousHP+20
   );
+ }
+
+ const hpRecovered=data.sisterHP[name]-previousHP;
+
+ if(
+  hpRecovered>0 &&
+  name===active &&
+  document.getElementById('bossBattlePanel').style.display==='flex'
+ ){
+  const healText=document.getElementById('sisterHealText');
+
+  healText.textContent='+'+hpRecovered+' HP';
+  healText.style.display='block';
+  healText.classList.remove('heal-pop');
+  void healText.offsetWidth;
+  healText.classList.add('heal-pop');
  }
  [...record.active].forEach(bossIndex=>{
   const required=bossTaskRequirements[bossIndex];
