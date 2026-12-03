@@ -2426,10 +2426,16 @@ function renderBossBattle(){
  'boss-low',
  battleBossHP>0 && battleBossHP<=20
 );
+  const sisterDown=sisterHP<=0;
+ const bossWaiting=battleBossHP<=0;
+
  document.getElementById('bossAttackBtn').disabled=
-  battleBossHP<=0;
+  sisterDown || bossWaiting;
+
  document.getElementById('bossAttackBtn').textContent=
-  battleBossHP<=0?'等待完成任务':'⚔️ 攻击';
+  sisterDown?'HP不足，完成任务恢复':
+  bossWaiting?'等待完成任务':
+  '⚔️ 攻击';
 }
  function switchToNextActiveBoss(defeatedBossIndex){
 
