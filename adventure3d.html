@@ -3216,6 +3216,20 @@ function animate(){
 
  const dt=Math.min(clock.getDelta(),.04);
  const t=clock.elapsedTime;
+ // ===== UPDATE VICTORY RINGS =====
+for(let i=victoryRings.length-1;i>=0;i--){
+const ring=victoryRings[i];
+ring.life-=dt;
+const progress=1-ring.life;
+ring.mesh.scale.setScalar(1+progress*2.5);
+ring.mesh.material.opacity=ring.life;
+if(ring.life<=0){
+scene.remove(ring.mesh);
+ring.mesh.geometry.dispose();
+ring.mesh.material.dispose();
+victoryRings.splice(i,1);
+}
+}
  // ===== UPDATE VICTORY SPARKLES =====
 for(let i=victoryParticles.length-1;i>=0;i--){
 const p=victoryParticles[i];
