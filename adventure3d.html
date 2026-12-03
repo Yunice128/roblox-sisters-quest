@@ -2140,7 +2140,25 @@ function updateSisterBossProgress(name,taskIndex){
  ).join('');
  }
  if(defeatedNow.length>0){
+ // Restore sister HP after Boss victory
+ const victoryHPRecovered=
+  SISTER_MAX_HP-data.sisterHP[name];
 
+ data.sisterHP[name]=SISTER_MAX_HP;
+
+ if(
+  victoryHPRecovered>0 &&
+  name===active &&
+  document.getElementById('bossBattlePanel').style.display==='flex'
+ ){
+  const healText=document.getElementById('sisterHealText');
+
+  healText.textContent='+'+victoryHPRecovered+' HP';
+  healText.style.display='block';
+  healText.classList.remove('heal-pop');
+  void healText.offsetWidth;
+  healText.classList.add('heal-pop');
+ }
  defeatedNow.forEach(bossIndex=>{
   const figure=bossFigures[bossIndex];
   figure.userData.defeatAnimation=true;
