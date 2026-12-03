@@ -2210,6 +2210,7 @@ function updateSisterBossProgress(name,taskIndex){
 
  winner.group.userData.victoryAnimation=true;
   createVictorySparkles(winner);
+  createVictoryRing(winner);
  // Restore sister HP after Boss victory
  const victoryHPRecovered=
   SISTER_MAX_HP-data.sisterHP[name];
