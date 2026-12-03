@@ -3197,8 +3197,8 @@ const p=victoryParticles[i];
 p.life-=dt;
 p.mesh.position.addScaledVector(p.velocity,dt);
 p.velocity.y-=3*dt;
-p.mesh.rotation.x+=dt5;
-p.mesh.rotation.y+=dt7;
+p.mesh.rotation.x+=dt*5;
+p.mesh.rotation.y+=dt*7;
 p.mesh.material.opacity=Math.max(0,p.life/1.2);
 p.mesh.material.transparent=true;
 if(p.life<=0){
