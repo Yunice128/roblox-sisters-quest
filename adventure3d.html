@@ -2443,6 +2443,10 @@ function renderBossBattle(){
   sisterDown?'HP不足，完成任务恢复':
   bossWaiting?'等待完成任务':
   '⚔️ 攻击';
+  if(sisterDown){
+  document.getElementById('bossBattleMessage').textContent=
+   '❤️ '+active+' HP 已归零！完成一个与当前 Boss 相关的家庭任务，即可恢复 20 HP。';
+ }
 }
  function switchToNextActiveBoss(defeatedBossIndex){
 
