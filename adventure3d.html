@@ -2416,6 +2416,10 @@ function renderBossBattle(){
   sisterHP>50?'#42d67a':
   sisterHP>20?'#ffb347':
   '#ff3030';
+  document.getElementById('sisterHPBar').classList.toggle(
+  'sister-low',
+  sisterHP>0 && sisterHP<30
+ );
  document.getElementById('bossHPText').textContent=
   battleBossHP+' / '+BOSS_MAX_HP;
 
