@@ -2044,7 +2044,17 @@ function updateSisterBossProgress(name,taskIndex){
  }
 
  const defeatedNow=[];
+ // Restore 20 HP when completing a required Boss task
+ const canRecoverHP=record.active.some(bossIndex=>
+  bossTaskRequirements[bossIndex].includes(taskIndex)
+ );
 
+ if(canRecoverHP && data.sisterHP[name]<SISTER_MAX_HP){
+  data.sisterHP[name]=Math.min(
+   SISTER_MAX_HP,
+   data.sisterHP[name]+20
+  );
+ }
  [...record.active].forEach(bossIndex=>{
   const required=bossTaskRequirements[bossIndex];
 
