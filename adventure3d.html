@@ -2686,7 +2686,11 @@ document.getElementById('bossAttackBtn').onclick=()=>{
 if((record.defeated||[]).includes(battleBossIndex))return;
 
 if(battleBossHP<=0)return;
-
+ if(data.sisterHP[active]<=0){
+  document.getElementById('bossBattleMessage').textContent=
+   active+' HP 已归零！完成指定家庭任务恢复 20 HP 后才能继续战斗。';
+  return;
+ }
 if(!record.active.includes(battleBossIndex))return;
 
  battleBossHP=Math.max(0,battleBossHP-10);
