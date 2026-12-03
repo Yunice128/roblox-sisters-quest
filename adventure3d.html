@@ -831,6 +831,30 @@ function showRewardPopup(message){
 }
 // ===== BOSS VICTORY SPARKLES =====
 const victoryParticles=[];
+const victoryRings=[];
+
+function createVictoryRing(character){
+ const ring=new THREE.Mesh(
+  new THREE.RingGeometry(.65,.85,48),
+  new THREE.MeshBasicMaterial({
+   color:0xffdf66,
+   transparent:true,
+   opacity:1,
+   side:THREE.DoubleSide
+  })
+ );
+
+ ring.rotation.x=-Math.PI/2;
+ ring.position.copy(character.group.position);
+ ring.position.y=.08;
+
+ scene.add(ring);
+
+ victoryRings.push({
+  mesh:ring,
+  life:1
+ });
+}
 
 function createVictorySparkles(character){
  const center=character.group.position.clone();
