@@ -2832,7 +2832,40 @@ function playBossHitSound(){
  low.onended=()=>audio.close();
 }
 
+// ===== BOSS VICTORY SOUND =====
+function playBossVictorySound(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return;
 
+ const audio=new AudioCtx();
+ const now=audio.currentTime;
+
+ const notes=[523,659,784,1047];
+
+ notes.forEach((frequency,i)=>{
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
+  const start=now+i*.13;
+
+  osc.type='sine';
+  osc.frequency.setValueAtTime(frequency,start);
+
+  gain.gain.setValueAtTime(.001,start);
+  gain.gain.linearRampToValueAtTime(.35,start+.035);
+  gain.gain.exponentialRampToValueAtTime(.001,start+.3);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start(start);
+  osc.stop(start+.31);
+
+  if(i===notes.length-1){
+   osc.onended=()=>audio.close();
+  }
+ });
+}
 document.getElementById('bossAttackBtn').onclick=()=>{
  if(battleBossIndex===null)return;
 
