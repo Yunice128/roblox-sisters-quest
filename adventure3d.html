@@ -2959,6 +2959,16 @@ if(data.sisterHP[active]<=0 && battleBossHP>0){
   '💔 战斗失败！'+active+' 的 HP 已归零！<br>'+
   'Boss 暂时没有被击败。<br>'+
   '完成指定家庭任务恢复 20 HP 后，可以继续挑战。';
+ setTimeout(()=>{
+ const panel=document.getElementById('bossBattlePanel');
+
+ if(
+  panel.style.display==='flex' &&
+  message.classList.contains('boss-defeat')
+ ){
+  panel.style.display='none';
+ }
+},2200);
 }else{
  message.classList.remove('boss-defeat');
 }
