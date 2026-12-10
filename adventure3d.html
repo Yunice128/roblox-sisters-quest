@@ -2985,6 +2985,7 @@ message.innerHTML=
   ).join('');
 
 if(data.sisterHP[active]<=0 && battleBossHP>0){
+ playBossDefeatSound();
  message.classList.remove('boss-victory');
  message.classList.remove('boss-task-warning');
  message.classList.add('boss-defeat');
