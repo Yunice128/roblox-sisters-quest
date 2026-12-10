@@ -141,6 +141,18 @@ button:disabled{opacity:.45}
  text-align:center;
  animation:bossVictoryPulse .6s ease-out 3;
 }
+ @keyframes bossDefeatPulse{
+ 0%,100%{transform:scale(1);opacity:1}
+ 50%{transform:scale(1.05);opacity:.65}
+}
+
+#bossBattleMessage.boss-defeat{
+ color:#ff7777;
+ font-size:17px;
+ font-weight:bold;
+ text-align:center;
+ animation:bossDefeatPulse .7s ease-in-out 3;
+}
  #bossBattleMessage{
  white-space:pre-line;
  line-height:1.6;
