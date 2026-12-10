@@ -2226,7 +2226,10 @@ function updateSisterBossProgress(name,taskIndex){
  ).join('');
  }
  if(defeatedNow.length>0){
-   // Start sister victory celebration
+
+ playBossVictorySound();
+
+ // Start sister victory celebration
  const winner=sisters[name==='姐姐'?0:1];
 
  winner.group.userData.victoryStarted=
